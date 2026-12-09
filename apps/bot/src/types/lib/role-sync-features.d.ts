@@ -152,7 +152,6 @@ export type Lib_RoleSyncFeatures_PrepareRoleSyncFeatures_Runtime = Lib_RoleSyncF
 export type Lib_RoleSyncFeatures_PrepareRoleSyncFeatures_Settings = Shared_JsonObject;
 
 export type Lib_RoleSyncFeatures_ReconcileMemberRoles_CurrentRoleIdentifiers = Set<string>;
-export type Lib_RoleSyncFeatures_ReconcileMemberRoles_ManagedRoles = Lib_ChatPlatform_Contracts_Role[];
 export type Lib_RoleSyncFeatures_ReconcileMemberRoles_Member = Lib_ChatPlatform_Contracts_Member;
 export type Lib_RoleSyncFeatures_ReconcileMemberRoles_Plan = Lib_RoleSyncFeatures_RoleChangePlan;
 export type Lib_RoleSyncFeatures_ReconcileMemberRoles_Reason = string;
@@ -166,6 +165,3 @@ export type Lib_RoleSyncFeatures_RecordConfigurationError_Error = unknown;
 export type Lib_RoleSyncFeatures_RecordConfigurationError_FeatureKey = Shared_FeatureKey;
 export type Lib_RoleSyncFeatures_RecordConfigurationError_Message = string;
 export type Lib_RoleSyncFeatures_RecordConfigurationError_Returns = void;
-
-export type Lib_RoleSyncFeatures_Test_CurrentRoleIdentifiers = Set<string>;
-export type Lib_RoleSyncFeatures_Test_Rules = Lib_RoleSyncFeatures_Rule[];

@@ -74,7 +74,6 @@ export type Index_ConnectGateway_GuildRuntime = {
   scammerFeatures: Lib_ScammerFeatures_Prepared;
   serverToolFeatures: Lib_ServerToolFeatures_Prepared;
 };
-export type Index_ConnectGateway_DiscordServers = Lib_ConfigurationDatabase_SyncDiscordServers_Server[];
 export type Index_ConnectGateway_Connection_Client = Lib_ChatPlatform_Contracts_Client;
 export type Index_ConnectGateway_Connection_UserTag = string;
 export type Index_ConnectGateway_Connection_ActiveFeatureKeys = Shared_FeatureKey[];

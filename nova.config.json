@@ -412,8 +412,7 @@
         ".changelog",
         "apps/docs",
         "assets",
-        "conventions",
-        "graphify-out"
+        "conventions"
       ]
     },
     "./.gitignore": {
@@ -422,8 +421,7 @@
       ],
       "patterns": [
         "config.json",
-        "invites.ejs",
-        "graphify-out/"
+        "invites.ejs"
       ]
     }
   },
@@ -476,6 +474,11 @@
         "enabled": true
       }
     },
+    "github-action": {
+      "sync-identity": {
+        "enabled": true
+      }
+    },
     "license": {
       "update-copyright": {
         "enabled": true
@@ -499,10 +502,18 @@
             "thumbnailDatabase": true
           }
         }
+      },
+      "sync-versions": {
+        "enabled": true
       }
     },
     "nova-config": {
       "normalize-order": {
+        "enabled": true
+      }
+    },
+    "pfsense": {
+      "sync-identity": {
         "enabled": true
       }
     },
@@ -525,6 +536,11 @@
     },
     "tsconfig": {
       "sync-references": {
+        "enabled": true
+      }
+    },
+    "xcodegen": {
+      "exclude-agent-folders": {
         "enabled": true
       }
     },
@@ -765,11 +781,14 @@
   "settings": {
     "changelog": {
       "workspaceOrder": [
-        "discord-stonker-bot-app-bot"
+        "discord-stonker-bot-app-bot",
+        "discord-stonker-bot-project",
+        "discord-stonker-bot-docs",
+        "discord-stonker-bot-tool-docker"
       ]
     },
     "coverage": {
-      "minimum": 60
+      "minimum": 75
     },
     "lockStepVersioning": true,
     "runWorkspaces": {

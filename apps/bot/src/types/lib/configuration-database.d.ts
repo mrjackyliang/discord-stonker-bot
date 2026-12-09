@@ -147,7 +147,6 @@ export type Lib_ConfigurationDatabase_GetNormalizedGuildSettings_CurrentFeatureK
 export type Lib_ConfigurationDatabase_GetNormalizedGuildSettings_CurrentFeatureEnabled = boolean;
 export type Lib_ConfigurationDatabase_GetNormalizedGuildSettings_CurrentRows = Lib_FeatureStorage_FeatureValueRow[];
 export type Lib_ConfigurationDatabase_GetNormalizedGuildSettings_Configuration = unknown;
-export type Lib_ConfigurationDatabase_GetNormalizedGuildSettings_Settings = Shared_JsonObject;
 
 export type Lib_ConfigurationDatabase_ListDiscordServers_Pool = Pool | PoolClient;
 export type Lib_ConfigurationDatabase_ListDiscordServers_Returns = Promise<Lib_ConfigurationDatabase_DiscordServer[]>;
@@ -213,20 +212,6 @@ export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Revision = numbe
 export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Returns = Promise<
   Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Revision
 >;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Core = Shared_JsonObject;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_CoreValue = unknown;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Entry = [string, unknown];
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_EntryFeatureKey = string;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_EntryRawFeature = unknown;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_TimeZone = string;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RawTimeZone = unknown;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_Features = Shared_JsonObject;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_FeaturesValue = unknown;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RevisionResult = QueryResult<Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RevisionRow>;
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RevisionRow = {
-  revision: string;
-};
-export type Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RevisionRowResult = Lib_ConfigurationDatabase_ReplaceGuildConfiguration_RevisionRow | undefined;
 
 export type Lib_ConfigurationDatabase_WriteGuildConfiguration_Client = PoolClient;
 export type Lib_ConfigurationDatabase_WriteGuildConfiguration_GuildIdentifier = string;

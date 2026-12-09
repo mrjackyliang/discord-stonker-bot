@@ -4,7 +4,6 @@ import type {
   Shared_FeatureKey,
   Shared_JsonObject,
 } from '../shared.d.ts';
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
 import type { Lib_ChatPlatform_Contracts_Rest } from './chat-platform/index.d.ts';
 
 export type Lib_WebApplicationFeatures_SecretResolver = (key: string) => string | undefined;
@@ -229,7 +228,6 @@ export type Lib_WebApplicationFeatures_FindWebApplicationRoute_SettingsEntries =
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_Feature = Lib_WebApplicationFeatures_GetEnabledFeature_Returns;
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_InvitePath = unknown;
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_WebhookRoutes = unknown;
-export type Lib_WebApplicationFeatures_FindWebApplicationRoute_WebhookPath = unknown;
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_ConflictingPaths = Set<string>;
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_RouteKind = 'invite' | 'webhook';
 export type Lib_WebApplicationFeatures_FindWebApplicationRoute_RouteEntry = [unknown, Lib_WebApplicationFeatures_FindWebApplicationRoute_RouteKind];
@@ -268,8 +266,3 @@ export type Lib_WebApplicationFeatures_ReadInviteSettings_Settings = Shared_Json
 export type Lib_WebApplicationFeatures_ReadInviteSettings_Features = unknown;
 export type Lib_WebApplicationFeatures_ReadInviteSettings_RawFeature = unknown;
 export type Lib_WebApplicationFeatures_ReadInviteSettings_Path = unknown;
-
-export type Lib_WebApplicationFeatures_Test_Database = Tests_Support_Database_TestDatabase;
-export type Lib_WebApplicationFeatures_Test_Configuration = Shared_JsonObject;
-export type Lib_WebApplicationFeatures_Test_Pool = Pool;
-export type Lib_WebApplicationFeatures_Test_Settings = Shared_JsonObject;

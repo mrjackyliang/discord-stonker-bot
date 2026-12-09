@@ -10,7 +10,6 @@ import type {
   Web_Api_CreateTokenInput,
   Web_Api_FeatureCategory,
   Web_Api_FeatureDetail,
-  Web_Api_FeatureSummary,
   Web_Api_InviteLogo,
   Web_Api_InviteTheme,
   Web_Api_LogLevel,
@@ -102,7 +101,6 @@ export type Web_Components_Icon_Props = {
   name: Web_Components_Icon_Name;
   size?: number;
 };
-export type Web_Components_Icon_Returns = ReactElement;
 
 /**
  * Components.
@@ -773,10 +771,3 @@ export type Web_Components_ScopeOption = {
   id: Web_Api_Scope;
   includes?: Web_Api_Scope;
 };
-
-/**
- * Components.
- *
- * @since 4.0.0
- */
-export type Web_Components_FeatureSummaryList = Web_Api_FeatureSummary[];

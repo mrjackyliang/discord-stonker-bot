@@ -27,7 +27,6 @@ export type Tests_Routes_Invite_ValidationCases = Tests_Routes_Invite_Validation
 export type Tests_Routes_Invite_Image = Buffer<ArrayBuffer>;
 export type Tests_Routes_Invite_MediaResponse = Response;
 export type Tests_Routes_Invite_Html = string;
-export type Tests_Routes_Invite_Data = unknown;
 export type Tests_Routes_Invite_Header = string | null;
 export type Tests_Routes_Invite_Body = string;
 

@@ -171,10 +171,3 @@ export type Lib_ServerToolFeatures_RecordConfigurationError_Error = unknown;
 export type Lib_ServerToolFeatures_RecordConfigurationError_ConfigurationErrors = string[];
 export type Lib_ServerToolFeatures_RecordConfigurationError_Returns = void;
 export type Lib_ServerToolFeatures_RecordConfigurationError_Message = string;
-
-export type Lib_ServerToolFeatures_RegisterCommands_Client = Lib_ChatPlatform_Contracts_Client;
-export type Lib_ServerToolFeatures_RegisterCommands_GuildIdentifier = string;
-export type Lib_ServerToolFeatures_RegisterCommands_Runtime = Lib_ServerToolFeatures_Runtime;
-export type Lib_ServerToolFeatures_RegisterCommands_Returns = Promise<void>;
-export type Lib_ServerToolFeatures_RegisterCommands_Guild = Lib_ChatPlatform_Contracts_Guild;
-export type Lib_ServerToolFeatures_RegisterCommands_Commands = Lib_ChatPlatform_Contracts_ApplicationCommand[];

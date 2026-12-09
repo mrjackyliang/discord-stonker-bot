@@ -1,18 +1,12 @@
 import type { Pool } from 'pg';
-import type { Mock } from 'vitest';
 import type { ZodType } from 'zod';
 
 import type {
   Shared_Job,
   Shared_JsonObject,
 } from '../shared.d.ts';
-import type { Tests_Support_ChatPlatform_Client } from '../tests/support/chat-platform.d.ts';
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
 import type { Lib_ChatPlatform_Contracts_Client } from './chat-platform/index.d.ts';
-import type {
-  Lib_NotificationTargets_CreateNotificationTarget_Returns,
-  Lib_NotificationTargets_OpenNotificationTarget_Returns,
-} from './notification-targets.d.ts';
+import type { Lib_NotificationTargets_OpenNotificationTarget_Returns } from './notification-targets.d.ts';
 import type {
   Lib_Notifications_App,
   Lib_Notifications_EventDefinitions,
@@ -115,17 +109,3 @@ export type Lib_Notifier_WatchGatewayConnection_Report = (error: unknown) => voi
 export type Lib_Notifier_WatchGatewayConnection_MarkDown = () => void;
 export type Lib_Notifier_WatchGatewayConnection_MarkUp = () => void;
 export type Lib_Notifier_WatchGatewayConnection_Stop = () => void;
-
-export type Lib_Notifier_Test_Client = Tests_Support_ChatPlatform_Client;
-export type Lib_Notifier_Test_Created = Awaited<Lib_NotificationTargets_CreateNotificationTarget_Returns>;
-export type Lib_Notifier_Test_GetTestDatabase_Returns = Tests_Support_Database_TestDatabase;
-export type Lib_Notifier_Test_Key = Buffer;
-export type Lib_Notifier_Test_ListJobs_Pool = Pool;
-export type Lib_Notifier_Test_ListJobs_Returns = Promise<Lib_Notifier_JobPayload[]>;
-export type Lib_Notifier_Test_Notification = Lib_Notifications_Notification;
-export type Lib_Notifier_Test_Pool = Pool;
-export type Lib_Notifier_Test_Send = Mock<Lib_Notifier_Send>;
-export type Lib_Notifier_Test_TestDatabase = Tests_Support_Database_TestDatabase | undefined;
-export type Lib_Notifier_Test_Jobs = Lib_Notifier_JobPayload[];
-export type Lib_Notifier_Test_Wait_Milliseconds = number;
-export type Lib_Notifier_Test_Wait_Returns = Promise<void>;

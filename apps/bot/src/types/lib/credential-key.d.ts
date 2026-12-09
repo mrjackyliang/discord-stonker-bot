@@ -6,13 +6,7 @@ import type {
   QueryResult,
 } from 'pg';
 
-import type {
-  Shared_AccessUser,
-  Shared_FeatureDefinition,
-  Shared_RemovedSecrets,
-} from '../shared.d.ts';
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
-import type { Lib_NotificationTargets_CreateNotificationTarget_Returns } from './notification-targets.d.ts';
+import type { Shared_FeatureDefinition } from '../shared.d.ts';
 
 export type Lib_CredentialKey_CreateCredentialKeyFile_FilePath = string;
 export type Lib_CredentialKey_CreateCredentialKeyFile_CredentialKey = Buffer;
@@ -146,20 +140,3 @@ export type Lib_CredentialKey_VerifyCredentialKey_CheckRow = {
 export type Lib_CredentialKey_VerifyCredentialKey_CheckResult = QueryResult<Lib_CredentialKey_VerifyCredentialKey_CheckRow>;
 export type Lib_CredentialKey_VerifyCredentialKey_CheckRowResult = Lib_CredentialKey_VerifyCredentialKey_CheckRow | undefined;
 export type Lib_CredentialKey_VerifyCredentialKey_Sample = Lib_CredentialKey_FindSealedSample_Sample | undefined;
-
-export type Lib_CredentialKey_Test_Count = Record<string, unknown>[];
-export type Lib_CredentialKey_Test_Directory = string;
-export type Lib_CredentialKey_Test_GetTestDatabase_Returns = Tests_Support_Database_TestDatabase;
-export type Lib_CredentialKey_Test_Key = Buffer;
-export type Lib_CredentialKey_Test_KeyContents = string;
-export type Lib_CredentialKey_Test_KeyPath = string;
-export type Lib_CredentialKey_Test_Mode = string;
-export type Lib_CredentialKey_Test_Notification = Awaited<Lib_NotificationTargets_CreateNotificationTarget_Returns>;
-export type Lib_CredentialKey_Test_OtherKey = Buffer;
-export type Lib_CredentialKey_Test_Owner = Shared_AccessUser;
-export type Lib_CredentialKey_Test_OwnerId = string;
-export type Lib_CredentialKey_Test_Pool = Pool;
-export type Lib_CredentialKey_Test_RemovedSecrets = string[];
-export type Lib_CredentialKey_Test_RemovedSecretNotices = Shared_RemovedSecrets;
-export type Lib_CredentialKey_Test_RemovedSecretKinds = string[];
-export type Lib_CredentialKey_Test_TestDatabase = Tests_Support_Database_TestDatabase | undefined;

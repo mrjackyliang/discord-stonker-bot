@@ -67,11 +67,6 @@ export type Lib_LegacyImport_Result = {
   settings: Lib_LegacyImport_Result_Settings;
 };
 
-export type Lib_LegacyImport_GetBooleanAtPath_Value = Shared_JsonObject;
-export type Lib_LegacyImport_GetBooleanAtPath_Path = readonly string[];
-export type Lib_LegacyImport_GetBooleanAtPath_Returns = boolean | undefined;
-export type Lib_LegacyImport_GetBooleanAtPath_Current = unknown;
-
 export type Lib_LegacyImport_GetStringAtPath_Current = unknown;
 export type Lib_LegacyImport_GetStringAtPath_Path = readonly string[];
 export type Lib_LegacyImport_GetStringAtPath_Returns = string | undefined;
@@ -96,8 +91,6 @@ export type Lib_LegacyImport_PrepareLegacyConfiguration_Entry = [string, unknown
 export type Lib_LegacyImport_PrepareLegacyConfiguration_Entries = Lib_LegacyImport_PrepareLegacyConfiguration_Entry[];
 export type Lib_LegacyImport_PrepareLegacyConfiguration_SectionName = string;
 export type Lib_LegacyImport_PrepareLegacyConfiguration_SectionValue = unknown;
-export type Lib_LegacyImport_PrepareLegacyConfiguration_TranslatedXFeeds =
-  Lib_LegacyImport_TranslateLegacyXFeeds_Configuration | undefined;
 
 export type Lib_LegacyImport_PrepareLegacyMessageCopiers_Value = unknown;
 export type Lib_LegacyImport_PrepareLegacyMessageCopiers_Warnings = string[];
@@ -126,7 +119,6 @@ export type Lib_LegacyImport_SanitizeValue_Entry = [string, unknown];
 export type Lib_LegacyImport_SanitizeValue_EntryKey = string;
 export type Lib_LegacyImport_SanitizeValue_EntryValue = unknown;
 export type Lib_LegacyImport_SanitizeValue_Entries = Lib_LegacyImport_SanitizeValue_Entry[];
-export type Lib_LegacyImport_SanitizeValue_Index = number;
 export type Lib_LegacyImport_SanitizeValue_Path = readonly string[];
 export type Lib_LegacyImport_SanitizeValue_Returns = unknown;
 export type Lib_LegacyImport_SanitizeValue_SanitizedArray = unknown[];
@@ -134,39 +126,3 @@ export type Lib_LegacyImport_SanitizeValue_SanitizedObject = Shared_JsonObject;
 export type Lib_LegacyImport_SanitizeValue_SecretKey = string;
 export type Lib_LegacyImport_SanitizeValue_Secrets = Lib_LegacyImport_ImportedSecret[];
 export type Lib_LegacyImport_SanitizeValue_Value = unknown;
-
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Value = unknown;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Warnings = string[];
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Returns = Lib_LegacyImport_TranslateLegacyXFeeds_Configuration | undefined;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_AccountId = string;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_DestinationChannelId = string;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_ExcludeReplies = boolean;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_ExcludeReposts = boolean;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_MessageTemplate = string;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed_Name = string;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feed = {
-  accountId: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_AccountId;
-  destinationChannelId: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_DestinationChannelId;
-  excludeReplies: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_ExcludeReplies;
-  excludeReposts: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_ExcludeReposts;
-  messageTemplate: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_MessageTemplate;
-  name: Lib_LegacyImport_TranslateLegacyXFeeds_Feed_Name;
-};
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Feeds = Lib_LegacyImport_TranslateLegacyXFeeds_Feed[];
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_Feeds = Lib_LegacyImport_TranslateLegacyXFeeds_Feeds;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_Provider = 'x';
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_SchemaVersion = 1;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Configuration = {
-  feeds: Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_Feeds;
-  provider: Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_Provider;
-  schemaVersion: Lib_LegacyImport_TranslateLegacyXFeeds_Configuration_SchemaVersion;
-};
-export type Lib_LegacyImport_TranslateLegacyXFeeds_IgnoredEntryCount = number;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_AccountId = string | undefined;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_DestinationChannelId = string | undefined;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_ExcludeReplies = boolean;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_ExcludeReposts = boolean;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_Name = string;
-export type Lib_LegacyImport_TranslateLegacyXFeeds_MessageTemplate = string;
-
-export type Lib_LegacyImport_Test_StagedFeatureKeys = Shared_FeatureKey[];

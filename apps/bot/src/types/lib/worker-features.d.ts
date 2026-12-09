@@ -307,10 +307,6 @@ export type Lib_WorkerFeatures_CompileRssFeeds_Parsed = Lib_WorkerFeatures_RssFe
 export type Lib_WorkerFeatures_CompilePermissionOverwrite_ChannelIdentifier = string;
 export type Lib_WorkerFeatures_CompilePermissionOverwrite_Permission = Lib_WorkerFeatures_PermissionConfiguration;
 export type Lib_WorkerFeatures_CompilePermissionOverwrite_Returns = Lib_WorkerFeatures_PermissionOverwrite;
-export type Lib_WorkerFeatures_CompilePermissionOverwrite_Allow = bigint;
-export type Lib_WorkerFeatures_CompilePermissionOverwrite_Deny = bigint;
-export type Lib_WorkerFeatures_CompilePermissionOverwrite_Entries = Array<[string, boolean]>;
-export type Lib_WorkerFeatures_CompilePermissionOverwrite_FlagValue = unknown;
 
 export type Lib_WorkerFeatures_CompilePermissionRule_Configuration = Lib_WorkerFeatures_PermissionRuleConfiguration;
 export type Lib_WorkerFeatures_CompilePermissionRule_RuleIndex = number;

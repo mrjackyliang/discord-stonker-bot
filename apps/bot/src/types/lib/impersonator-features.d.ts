@@ -205,5 +205,3 @@ export type Lib_ImpersonatorFeatures_SendImpersonatorAlert_Match = Lib_Impersona
 export type Lib_ImpersonatorFeatures_SendImpersonatorAlert_Member = Lib_ChatPlatform_Contracts_Member;
 export type Lib_ImpersonatorFeatures_SendImpersonatorAlert_Returns = Promise<void>;
 export type Lib_ImpersonatorFeatures_SendImpersonatorAlert_Runtime = Lib_ImpersonatorFeatures_Runtime;
-
-export type Lib_ImpersonatorFeatures_Test_Rules = Lib_ImpersonatorFeatures_Rule[];

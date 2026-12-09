@@ -43,9 +43,6 @@ export type Lib_FeatureSecrets_IsSecretReference_Returns = boolean;
 export type Lib_FeatureSecrets_PointerToPath_Pointer = string;
 export type Lib_FeatureSecrets_PointerToPath_Returns = string[];
 
-export type Lib_FeatureSecrets_Test_Configuration = Record<string, unknown>;
-export type Lib_FeatureSecrets_Test_SecretKey = string;
-
 export type Lib_FeatureSecrets_ReadJsonPointer_Value = unknown;
 export type Lib_FeatureSecrets_ReadJsonPointer_Pointer = string;
 export type Lib_FeatureSecrets_ReadJsonPointer_Returns = unknown;

@@ -1,9 +1,6 @@
 import type { Pool } from 'pg';
 
-import type {
-  Shared_FeatureKey,
-  Shared_Job,
-} from '../shared.d.ts';
+import type { Shared_FeatureKey } from '../shared.d.ts';
 import type { Lib_ConfigurationDatabase_ListNormalizedGuildSettings_Entry } from './configuration-database.d.ts';
 import type { Lib_WorkerFeatures_Prepared, Lib_WorkerFeatures_ScheduledJob } from './worker-features.d.ts';
 
@@ -45,5 +42,3 @@ export type Lib_WorkerScheduler_ScheduleFeatureJobs_Jobs = Lib_WorkerFeatures_Sc
 export type Lib_WorkerScheduler_ScheduleFeatureJobs_SettingsEntries = Lib_ConfigurationDatabase_ListNormalizedGuildSettings_Entry[];
 export type Lib_WorkerScheduler_ScheduleFeatureJobs_Prepared = Lib_WorkerFeatures_Prepared;
 export type Lib_WorkerScheduler_ScheduleFeatureJobs_EnqueuedCount = number;
-
-export type Lib_WorkerScheduler_Job = Shared_Job;

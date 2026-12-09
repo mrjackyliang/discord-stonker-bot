@@ -1,4 +1,3 @@
-import type { Tests_Support_ChatPlatform_Client } from '../tests/support/chat-platform.d.ts';
 import type {
   Lib_ChatPlatform_Contracts_ApplicationCommand,
   Lib_ChatPlatform_Contracts_Client,
@@ -36,5 +35,3 @@ export type Lib_ApplicationCommands_SynchronizeCommands_GuildIdentifier =
   Lib_ApplicationCommands_State_GuildIdentifier;
 export type Lib_ApplicationCommands_SynchronizeCommands_Commands =
   Lib_ApplicationCommands_State_Commands;
-
-export type Lib_ApplicationCommands_Test_Client = Tests_Support_ChatPlatform_Client;

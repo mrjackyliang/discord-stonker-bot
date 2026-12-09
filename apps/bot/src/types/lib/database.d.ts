@@ -16,7 +16,6 @@ import type {
   Shared_RuntimeHeartbeat_Details,
   Shared_RuntimeHeartbeat_Status,
 } from '../shared.d.ts';
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
 
 export type Lib_Database_ClaimNextJob_Client = PoolClient;
 export type Lib_Database_ClaimNextJob_Payload = Shared_JsonObject;
@@ -115,13 +114,7 @@ export type Lib_Database_GetBotRuntimeControl_RowResult = Lib_Database_GetBotRun
 
 export type Lib_Database_GetGuildSettings_GuildIdentifier = string;
 export type Lib_Database_GetGuildSettings_Pool = Pool;
-export type Lib_Database_GetGuildSettings_Result = QueryResult<Lib_Database_GetGuildSettings_Row>;
 export type Lib_Database_GetGuildSettings_Returns = Promise<Shared_JsonObject | undefined>;
-export type Lib_Database_GetGuildSettings_Row_Settings = unknown;
-export type Lib_Database_GetGuildSettings_Row = {
-  settings: Lib_Database_GetGuildSettings_Row_Settings;
-};
-export type Lib_Database_GetGuildSettings_RowResult = Lib_Database_GetGuildSettings_Row | undefined;
 
 export type Lib_Database_GetGuildSecrets_GuildIdentifier = string;
 export type Lib_Database_GetGuildSecrets_Pool = Pool;
@@ -226,15 +219,7 @@ export type Lib_Database_SaveDiscordApplicationIdentifier_Returns = Promise<void
 
 export type Lib_Database_SaveGuildSettings_GuildIdentifier = string;
 export type Lib_Database_SaveGuildSettings_Pool = Pool;
-export type Lib_Database_SaveGuildSettings_Result = QueryResult<Lib_Database_SaveGuildSettings_Row>;
 export type Lib_Database_SaveGuildSettings_Returns = Promise<number>;
-export type Lib_Database_SaveGuildSettings_Revision = number;
-export type Lib_Database_SaveGuildSettings_Row_Revision = string;
-export type Lib_Database_SaveGuildSettings_Row = {
-  revision: Lib_Database_SaveGuildSettings_Row_Revision;
-};
-export type Lib_Database_SaveGuildSettings_RowResult = Lib_Database_SaveGuildSettings_Row | undefined;
-export type Lib_Database_SaveGuildSettings_SerializedSettings = string;
 export type Lib_Database_SaveGuildSettings_Settings = Shared_JsonObject;
 
 export type Lib_Database_SaveLegacyImport_Client = PoolClient;
@@ -249,28 +234,7 @@ export type Lib_Database_SaveLegacyImport_GuildIdentifier = string;
 export type Lib_Database_SaveLegacyImport_Pool = Pool;
 export type Lib_Database_SaveLegacyImport_Report = Shared_JsonObject;
 export type Lib_Database_SaveLegacyImport_Revision = number;
-export type Lib_Database_SaveLegacyImport_Result = QueryResult<Lib_Database_SaveLegacyImport_Row>;
 export type Lib_Database_SaveLegacyImport_Returns = Promise<Lib_Database_SaveLegacyImport_Revision>;
-export type Lib_Database_SaveLegacyImport_Row_Revision = string;
-export type Lib_Database_SaveLegacyImport_Row = {
-  revision: Lib_Database_SaveLegacyImport_Row_Revision;
-};
-export type Lib_Database_SaveLegacyImport_RowResult = Lib_Database_SaveLegacyImport_Row | undefined;
 export type Lib_Database_SaveLegacyImport_SerializedReport = string;
-export type Lib_Database_SaveLegacyImport_SerializedSettings = string;
 export type Lib_Database_SaveLegacyImport_Settings = Shared_JsonObject;
 export type Lib_Database_SaveLegacyImport_TokenCiphertext = string | undefined;
-
-export type Lib_Database_Test_QueryRow_Revision = string;
-export type Lib_Database_Test_ConnectReturns = Promise<PoolClient>;
-export type Lib_Database_Test_QueryRow = {
-  revision: Lib_Database_Test_QueryRow_Revision;
-};
-export type Lib_Database_Test_QueryResult = QueryResult<Lib_Database_Test_QueryRow>;
-export type Lib_Database_Test_QueryReturns = Promise<Lib_Database_Test_QueryResult>;
-export type Lib_Database_Test_QueryRows = Lib_Database_Test_QueryRow[];
-export type Lib_Database_Test_QueryText = string;
-export type Lib_Database_Test_QueryTexts = string[];
-export type Lib_Database_Test_Job = Record<string, unknown> | undefined;
-export type Lib_Database_Test_Pool = Pool;
-export type Lib_Database_Test_TestDatabase = Tests_Support_Database_TestDatabase;

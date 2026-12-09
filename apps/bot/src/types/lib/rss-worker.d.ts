@@ -105,16 +105,6 @@ export type Lib_RssWorker_FetchFeed_Cursor = Lib_Database_GetRssFeedCursor_Curso
 export type Lib_RssWorker_FetchFeed_Returns = Promise<Lib_RssWorker_HttpResult>;
 export type Lib_RssWorker_FetchFeed_CurrentUrl = string;
 export type Lib_RssWorker_FetchFeed_Headers = Record<string, string>;
-export type Lib_RssWorker_FetchFeed_Url = URL;
-export type Lib_RssWorker_FetchFeed_Response = IncomingMessage;
-export type Lib_RssWorker_FetchFeed_StatusCode = number;
-export type Lib_RssWorker_FetchFeed_Location = string | undefined;
-export type Lib_RssWorker_FetchFeed_Etag = string | undefined;
-export type Lib_RssWorker_FetchFeed_LastModified = string | undefined;
-export type Lib_RssWorker_FetchFeed_ContentLengthHeader = string | undefined;
-export type Lib_RssWorker_FetchFeed_ContentLength = number;
-export type Lib_RssWorker_FetchFeed_ContentType = string;
-export type Lib_RssWorker_FetchFeed_Xml = string;
 
 export type Lib_RssWorker_FetchFeedResponse_Payload = Lib_WorkerFeatures_RssFetchJobPayload;
 export type Lib_RssWorker_FetchFeedResponse_Cursor = Lib_Database_GetRssFeedCursor_Cursor | undefined;

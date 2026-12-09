@@ -1,7 +1,4 @@
-import type { Mock, MockInstance } from 'vitest';
-
 import type { Shared_LogComponent, Shared_LogContext } from '../shared.d.ts';
-import type { Tests_Support_ChatPlatform_Client } from '../tests/support/chat-platform.d.ts';
 import type {
   Lib_ChatPlatform_Contracts_Client,
   Lib_ChatPlatform_Contracts_Rest,
@@ -53,23 +50,3 @@ export type Lib_DebugTiming_WatchDiscordDebug_Context = Shared_LogContext;
 export type Lib_DebugTiming_WatchRestRateLimits_Rest = Lib_ChatPlatform_Contracts_Rest;
 export type Lib_DebugTiming_WatchRestRateLimits_Component = Shared_LogComponent;
 export type Lib_DebugTiming_WatchRestRateLimits_Returns = void;
-
-export type Lib_DebugTiming_Test_Write = MockInstance<typeof process.stdout.write>;
-export type Lib_DebugTiming_Test_ReadEntries_Write = Lib_DebugTiming_Test_Write;
-export type Lib_DebugTiming_Test_ReadEntries_Returns = string[];
-export type Lib_DebugTiming_Test_QueryResult = {
-  rows: Record<string, unknown>[];
-};
-export type Lib_DebugTiming_Test_QueryFunction = (text: string, values?: unknown[]) => Promise<Lib_DebugTiming_Test_QueryResult>;
-export type Lib_DebugTiming_Test_Query = Mock<Lib_DebugTiming_Test_QueryFunction>;
-export type Lib_DebugTiming_Test_Release = Mock<() => void>;
-export type Lib_DebugTiming_Test_FakeClient = {
-  query: Lib_DebugTiming_Test_Query;
-  release: Lib_DebugTiming_Test_Release;
-};
-export type Lib_DebugTiming_Test_FakePool = {
-  connect: () => Promise<Lib_DebugTiming_Test_FakeClient>;
-  query: Lib_DebugTiming_Test_Query;
-};
-export type Lib_DebugTiming_Test_Client = Tests_Support_ChatPlatform_Client;
-export type Lib_DebugTiming_Test_Output = string;

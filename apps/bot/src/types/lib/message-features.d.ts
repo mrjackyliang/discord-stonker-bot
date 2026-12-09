@@ -192,12 +192,10 @@ export type Lib_MessageFeatures_CompileAffiliateCleanup_Platforms = Lib_MessageF
 export type Lib_MessageFeatures_CompileAutoReplies_Configuration = unknown;
 export type Lib_MessageFeatures_CompileAutoReplies_Returns = Lib_MessageFeatures_AutoReplyRule[];
 export type Lib_MessageFeatures_CompileAutoReplies_Parsed = Lib_MessageFeatures_AutoReplyConfiguration[];
-export type Lib_MessageFeatures_CompileAutoReplies_Rules = Lib_MessageFeatures_AutoReplyRule[];
 
 export type Lib_MessageFeatures_CompileRegexRules_Configuration = unknown;
 export type Lib_MessageFeatures_CompileRegexRules_Returns = Lib_MessageFeatures_RegexRule[];
 export type Lib_MessageFeatures_CompileRegexRules_Parsed = Lib_MessageFeatures_RegexRuleConfiguration[];
-export type Lib_MessageFeatures_CompileRegexRules_Rules = Lib_MessageFeatures_RegexRule[];
 
 export type Lib_MessageFeatures_CompileSuspiciousWords_Configuration = unknown;
 export type Lib_MessageFeatures_CompileSuspiciousWords_Returns = Lib_MessageFeatures_SuspiciousWords;
@@ -285,7 +283,6 @@ export type Lib_MessageFeatures_IsRecord_TypeGuard = Record<string, unknown>;
 export type Lib_MessageFeatures_MatchesRegularExpression_RegularExpression = RegExp;
 export type Lib_MessageFeatures_MatchesRegularExpression_Content = string;
 export type Lib_MessageFeatures_MatchesRegularExpression_Returns = boolean;
-export type Lib_MessageFeatures_MatchesRegularExpression_Matches = boolean;
 
 export type Lib_MessageFeatures_NormalizeModerationContent_Content = string;
 export type Lib_MessageFeatures_NormalizeModerationContent_Returns = string;
@@ -295,7 +292,6 @@ export type Lib_MessageFeatures_NormalizeModerationContent_WhitespacePattern = R
 
 export type Lib_MessageFeatures_PrepareMessageFeatures_Settings = Shared_JsonObject;
 export type Lib_MessageFeatures_PrepareMessageFeatures_Returns = Lib_MessageFeatures_Prepared;
-export type Lib_MessageFeatures_Test_TruncatedContent = string;
 export type Lib_MessageFeatures_PrepareMessageFeatures_Runtime = Lib_MessageFeatures_Runtime;
 export type Lib_MessageFeatures_PrepareMessageFeatures_ActiveFeatureKeys = Shared_FeatureKey[];
 export type Lib_MessageFeatures_PrepareMessageFeatures_ConfigurationErrors = string[];

@@ -25,12 +25,10 @@ export type Tests_Routes_Auth_Challenge = string;
 export type Tests_Routes_Auth_Count = {
   count: string;
 };
-export type Tests_Routes_Auth_UserId = string;
 export type Tests_Routes_Auth_Token = string;
 export type Tests_Routes_Auth_Authenticator = Tests_Support_Accounts_Authenticator;
 export type Tests_Routes_Auth_Passkey = Tests_Support_Passkeys_Authenticator;
 export type Tests_Routes_Auth_Options = Tests_Support_Passkeys_Options;
-export type Tests_Routes_Auth_Step = number;
 export type Tests_Routes_Auth_RecoveryCode = string;
 export type Tests_Routes_Auth_Output = string;
 export type Tests_Routes_Auth_ErrorOutputSpy = MockInstance<typeof process.stderr.write>;

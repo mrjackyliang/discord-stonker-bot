@@ -1,4 +1,3 @@
-import type { MockInstance } from 'vitest';
 import type {
   ZodError,
   ZodSafeParseResult,
@@ -96,10 +95,3 @@ export type Lib_FeatureConfigurationValidation_ReadPath_Value = unknown;
 export type Lib_FeatureConfigurationValidation_ReadPath_Path = string[];
 export type Lib_FeatureConfigurationValidation_ReadPath_Returns = unknown;
 export type Lib_FeatureConfigurationValidation_ReadPath_Current = unknown;
-
-export type Lib_FeatureConfigurationValidation_Test_CreateProxyConfiguration_ChannelId = string;
-export type Lib_FeatureConfigurationValidation_Test_CreateProxyConfiguration_Returns = Shared_JsonObject[];
-export type Lib_FeatureConfigurationValidation_Test_Issues = Shared_ErrorIssues;
-export type Lib_FeatureConfigurationValidation_Test_OutputSpy = MockInstance<typeof process.stdout.write>;
-export type Lib_FeatureConfigurationValidation_Test_ResolveProxySecret_Key = string;
-export type Lib_FeatureConfigurationValidation_Test_ResolveProxySecret_Returns = string | undefined;

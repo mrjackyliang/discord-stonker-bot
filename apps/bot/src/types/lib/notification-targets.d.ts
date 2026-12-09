@@ -5,7 +5,6 @@ import type {
 } from 'pg';
 import type { ZodType } from 'zod';
 
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
 import type {
   Lib_Notifications_Service,
   Lib_Notifications_Target,
@@ -139,12 +138,3 @@ export type Lib_NotificationTargets_UpdateNotificationTarget_MissingSecrets = st
 export type Lib_NotificationTargets_UpdateNotificationTarget_Client = PoolClient;
 export type Lib_NotificationTargets_UpdateNotificationTarget_Result = QueryResult<Lib_NotificationTargets_TargetQueryRow>;
 export type Lib_NotificationTargets_UpdateNotificationTarget_Row = Lib_NotificationTargets_TargetQueryRow | undefined;
-
-export type Lib_NotificationTargets_Test_Created = Awaited<Lib_NotificationTargets_CreateNotificationTarget_Returns>;
-export type Lib_NotificationTargets_Test_GetTestDatabase_Returns = Tests_Support_Database_TestDatabase;
-export type Lib_NotificationTargets_Test_Ids = string[];
-export type Lib_NotificationTargets_Test_Key = Buffer;
-export type Lib_NotificationTargets_Test_Pool = Pool;
-export type Lib_NotificationTargets_Test_Rows = Record<string, unknown>[];
-export type Lib_NotificationTargets_Test_Target = Lib_NotificationTargets_Target;
-export type Lib_NotificationTargets_Test_TestDatabase = Tests_Support_Database_TestDatabase | undefined;

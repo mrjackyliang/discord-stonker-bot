@@ -175,5 +175,3 @@ export type Lib_FeatureEditor_GetRecordList_Value = unknown;
 export type Lib_FeatureEditor_IsRecord_Value = unknown;
 export type Lib_FeatureEditor_IsRecord_Record = Lib_FeatureEditor_Node;
 export type Lib_FeatureEditor_IsRecord_Returns = boolean;
-
-export type Lib_FeatureEditor_Test_Editor = Lib_FeatureEditor_Editor;

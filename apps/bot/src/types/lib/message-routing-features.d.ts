@@ -273,11 +273,3 @@ export type Lib_MessageRoutingFeatures_SendProxyMessage_Message = Lib_ChatPlatfo
 export type Lib_MessageRoutingFeatures_SendProxyMessage_Returns = Promise<void>;
 export type Lib_MessageRoutingFeatures_SendProxyMessage_Rule = Lib_MessageRoutingFeatures_ProxyRule;
 export type Lib_MessageRoutingFeatures_SendProxyMessage_WebhookClient = Lib_ChatPlatform_Contracts_Webhook;
-
-export type Lib_MessageRoutingFeatures_Test_CopierRules = Lib_MessageRoutingFeatures_CopierRule[];
-export type Lib_MessageRoutingFeatures_Test_CreateSecretResolver_Returns = Lib_MessageRoutingFeatures_SecretResolver;
-export type Lib_MessageRoutingFeatures_Test_CreateSecretResolver_SecretValues = Record<string, string>;
-export type Lib_MessageRoutingFeatures_Test_ResolveNoSecret_Key = string;
-export type Lib_MessageRoutingFeatures_Test_ResolveNoSecret_Returns = undefined;
-export type Lib_MessageRoutingFeatures_Test_SecretResolver = Lib_MessageRoutingFeatures_SecretResolver;
-export type Lib_MessageRoutingFeatures_Test_SecretValues = Record<string, string>;

@@ -1,8 +1,6 @@
 import type { Pool, QueryResult } from 'pg';
-import type { MockInstance } from 'vitest';
 
 import type { Shared_LogComponent, Shared_LogContext } from '../shared.d.ts';
-import type { Tests_Support_Database_TestDatabase } from '../tests/support/database.d.ts';
 
 export type Lib_DebugLogging_FollowIntervalMilliseconds = number;
 export type Lib_DebugLogging_LocalChanges = number;
@@ -32,9 +30,3 @@ export type Lib_DebugLogging_ReadDebugLogging_Row = {
 };
 export type Lib_DebugLogging_ReadDebugLogging_Result = QueryResult<Lib_DebugLogging_ReadDebugLogging_Row>;
 export type Lib_DebugLogging_ReadDebugLogging_SavedRow = Lib_DebugLogging_ReadDebugLogging_Row | undefined;
-
-export type Lib_DebugLogging_Test_TestDatabase = Tests_Support_Database_TestDatabase;
-export type Lib_DebugLogging_Test_Pool = Pool;
-export type Lib_DebugLogging_Test_Write = MockInstance<typeof process.stdout.write>;
-export type Lib_DebugLogging_Test_Lines = string[];
-export type Lib_DebugLogging_Test_Stop = () => void;

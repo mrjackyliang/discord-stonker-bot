@@ -147,5 +147,3 @@ export type Lib_ScammerFeatures_SendScammerAlert_Runtime = Lib_ScammerFeatures_R
 export type Lib_ScammerFeatures_SendScammerAlert_Rule = Lib_ScammerFeatures_Rule;
 export type Lib_ScammerFeatures_SendScammerAlert_Returns = Promise<void>;
 export type Lib_ScammerFeatures_SendScammerAlert_Channel = Lib_ChatPlatform_Contracts_GuildChannel | null;
-
-export type Lib_ScammerFeatures_Test_Rules = Lib_ScammerFeatures_Rule[];

@@ -1,5 +1,4 @@
 import type {
-  Pool,
   PoolClient,
   QueryResult,
 } from 'pg';
@@ -220,19 +219,14 @@ export type Lib_Backup_Service_NameMap = Map<string, string>;
 export type Lib_Backup_Service_Row = Record<string, unknown>;
 export type Lib_Backup_Service_Rows = Lib_Backup_Service_Row[];
 export type Lib_Backup_Service_RowResult = Lib_Backup_Service_Row | undefined;
-export type Lib_Backup_Service_RowStringMapper = (row: Lib_Backup_Service_Row) => string;
 export type Lib_Backup_Service_RowStringMapper_Row = Lib_Backup_Service_Row;
 export type Lib_Backup_Service_RowStringMapper_Returns = string;
-export type Lib_Backup_Service_RowNameIdMapper = (row: Lib_Backup_Service_Row) => [string, string];
 export type Lib_Backup_Service_RowNameIdMapper_Returns = [string, string];
 export type Lib_Backup_Service_Sections = Lib_Backup_ImportSectionPreview[];
 export type Lib_Backup_Service_FeatureCountReducer = (count: number, server: Lib_Backup_ServerFeatures) => number;
 export type Lib_Backup_Service_NotificationPredicate = (target: Lib_Backup_Notification) => boolean;
 export type Lib_Backup_Service_AccessTokenPredicate = (token: Lib_Backup_AccessToken) => boolean;
 export type Lib_Backup_Service_Count = number;
-export type Lib_Backup_Service_CountRow = {
-  count: string;
-} | undefined;
 export type Lib_Backup_Service_ConnectionCiphertext = string | null;
 export type Lib_Backup_Service_ExistingId = string | undefined;
 export type Lib_Backup_Service_Identifier = string;
@@ -248,7 +242,6 @@ export type Lib_Backup_Service_PreviewLegacy_InvalidFeature = (key: Shared_Featu
 export type Lib_Backup_Service_PreviewLegacy_UnsupportedSection = (key: string) => Lib_Backup_ExcludedItem;
 export type Lib_Backup_Service_PreviewLegacy_WarningItem = (warning: string, index: number) => Lib_Backup_ExcludedItem;
 export type Lib_Backup_Service_Client = PoolClient;
-export type Lib_Backup_Service_Pool = Pool;
 export type Lib_Backup_Service_ImportedSections = Lib_Backup_SectionId[];
 export type Lib_Backup_Service_LegacyResult = Lib_LegacyImport_Result;
 

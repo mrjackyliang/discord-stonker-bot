@@ -166,13 +166,6 @@ export type Lib_Notifications_SendNotification_Returns = Promise<Lib_Notificatio
 export type Lib_Notifications_SendNotification_Payload = Shared_NotifierPayload;
 export type Lib_Notifications_SendNotification_Notifier = Shared_Notifier;
 
-export type Lib_Notifications_Test_App = Lib_Notifications_App;
-export type Lib_Notifications_Test_Dependencies = Lib_Notifications_Dependencies;
-export type Lib_Notifications_Test_Notification = Lib_Notifications_Notification;
-export type Lib_Notifications_Test_Reason = string;
-export type Lib_Notifications_Test_Result = ReturnType<Lib_Notifications_NotificationInputSchema_Returns['safeParse']>;
-export type Lib_Notifications_Test_ServiceResult = ReturnType<Lib_Notifications_NotificationServiceBody['safeParse']>;
-
 export type Lib_Notifications_SplitNotificationSettings_Service = Lib_Notifications_Service;
 export type Lib_Notifications_SplitNotificationSettings_Input = Record<string, string | undefined>;
 export type Lib_Notifications_SplitNotificationSettings_Returns = {

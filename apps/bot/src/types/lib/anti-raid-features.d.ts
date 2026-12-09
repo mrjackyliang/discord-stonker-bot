@@ -2,7 +2,6 @@ import type {
   Shared_FeatureKey,
   Shared_JsonObject,
 } from '../shared.d.ts';
-import type { Tests_Support_ChatPlatform_Client } from '../tests/support/chat-platform.d.ts';
 import type {
   Lib_ChatPlatform_Contracts_Client,
   Lib_ChatPlatform_Contracts_GuildChannel,
@@ -151,5 +150,3 @@ export type Lib_AntiRaidFeatures_RecordConfigurationError_Error = unknown;
 export type Lib_AntiRaidFeatures_RecordConfigurationError_ConfigurationErrors = string[];
 export type Lib_AntiRaidFeatures_RecordConfigurationError_Returns = void;
 export type Lib_AntiRaidFeatures_RecordConfigurationError_Message = string;
-
-export type Lib_AntiRaidFeatures_Test_Client = Tests_Support_ChatPlatform_Client;

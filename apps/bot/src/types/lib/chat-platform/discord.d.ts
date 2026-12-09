@@ -39,7 +39,6 @@ import type {
   Lib_ChatPlatform_Contracts_Emoji,
   Lib_ChatPlatform_Contracts_Guild,
   Lib_ChatPlatform_Contracts_GuildChannel,
-  Lib_ChatPlatform_Contracts_GuildMessage,
   Lib_ChatPlatform_Contracts_Intent,
   Lib_ChatPlatform_Contracts_Interaction,
   Lib_ChatPlatform_Contracts_Member,
@@ -88,7 +87,6 @@ export type Lib_ChatPlatform_Discord_AdaptDiscordChannel_Adapted = Lib_ChatPlatf
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordClient_Client = Client;
 export type Lib_ChatPlatform_Discord_AdaptDiscordClient_Returns = Lib_ChatPlatform_Contracts_Client;
-export type Lib_ChatPlatform_Discord_AdaptDiscordClient_Adapted = Lib_ChatPlatform_Contracts_Client;
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordCollection_Collection<RawValue> = Collection<string, RawValue>;
 export type Lib_ChatPlatform_Discord_AdaptDiscordCollection_Mapper<RawValue, AdaptedValue> = (value: RawValue) => AdaptedValue;
@@ -111,7 +109,6 @@ export type Lib_ChatPlatform_Discord_AdaptDiscordEmoji_Returns = Lib_ChatPlatfor
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordGuild_Guild = Guild;
 export type Lib_ChatPlatform_Discord_AdaptDiscordGuild_Returns = Lib_ChatPlatform_Contracts_Guild;
-export type Lib_ChatPlatform_Discord_AdaptDiscordGuild_Adapted = Lib_ChatPlatform_Contracts_Guild;
 export type Lib_ChatPlatform_Discord_AdaptDiscordGuild_BanResult = GuildMember | User | string;
 export type Lib_ChatPlatform_Discord_AdaptDiscordGuild_Role = Role | null;
 
@@ -121,17 +118,14 @@ export type Lib_ChatPlatform_Discord_AdaptDiscordGuildChannel_Adapted = Lib_Chat
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordInteraction_Interaction = ChatInputCommandInteraction<'cached'>;
 export type Lib_ChatPlatform_Discord_AdaptDiscordInteraction_Returns = Lib_ChatPlatform_Contracts_Interaction;
-export type Lib_ChatPlatform_Discord_AdaptDiscordInteraction_Adapted = Lib_ChatPlatform_Contracts_Interaction;
 export type Lib_ChatPlatform_Discord_AdaptDiscordInteraction_Channel = GuildBasedChannel | null;
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordMember_Member = GuildMember | PartialGuildMember;
 export type Lib_ChatPlatform_Discord_AdaptDiscordMember_Returns = Lib_ChatPlatform_Contracts_Member;
-export type Lib_ChatPlatform_Discord_AdaptDiscordMember_Adapted = Lib_ChatPlatform_Contracts_Member;
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordMessage_Message = Message | PartialMessage;
 export type Lib_ChatPlatform_Discord_AdaptDiscordMessage_Returns = Lib_ChatPlatform_Contracts_Message;
 export type Lib_ChatPlatform_Discord_AdaptDiscordMessage_Adapted = Lib_ChatPlatform_Contracts_Message;
-export type Lib_ChatPlatform_Discord_AdaptDiscordMessage_GuildTypeGuard = Lib_ChatPlatform_Contracts_GuildMessage;
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordMessagePayload_Payload = Lib_ChatPlatform_Contracts_MessagePayload;
 export type Lib_ChatPlatform_Discord_AdaptDiscordMessagePayload_Returns = MessageCreateOptions;
@@ -146,7 +140,6 @@ export type Lib_ChatPlatform_Discord_AdaptDiscordPermissions_Returns = Lib_ChatP
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordRest_Rest = REST;
 export type Lib_ChatPlatform_Discord_AdaptDiscordRest_Returns = Lib_ChatPlatform_Contracts_Rest;
-export type Lib_ChatPlatform_Discord_AdaptDiscordRest_Adapted = Lib_ChatPlatform_Contracts_Rest;
 
 export type Lib_ChatPlatform_Discord_AdaptDiscordRole_Role = Role;
 export type Lib_ChatPlatform_Discord_AdaptDiscordRole_Returns = Lib_ChatPlatform_Contracts_Role;

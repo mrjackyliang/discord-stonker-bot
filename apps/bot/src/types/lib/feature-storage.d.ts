@@ -33,7 +33,6 @@ export type Lib_FeatureStorage_CreateStoredValue_ParsedNumber = number;
 
 export type Lib_FeatureStorage_DecodePath_Path = string;
 export type Lib_FeatureStorage_DecodePath_Returns = string[];
-export type Lib_FeatureStorage_DecodePath_Segments = string[];
 
 export type Lib_FeatureStorage_EncodePathSegment_Segment = string;
 export type Lib_FeatureStorage_EncodePathSegment_Returns = string;

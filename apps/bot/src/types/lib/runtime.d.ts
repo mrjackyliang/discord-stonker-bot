@@ -39,6 +39,3 @@ export type Lib_Runtime_Sleep_Returns = Promise<void>;
 export type Lib_Runtime_WaitForShutdown_Returns = Promise<void>;
 export type Lib_Runtime_WaitForShutdown_KeepAliveTimer = NodeJS.Timeout;
 export type Lib_Runtime_WaitForShutdown_Settle = () => void;
-
-export type Lib_Runtime_Test_Configuration = Shared_RuntimeConfiguration;
-export type Lib_Runtime_Test_DatabaseUrl = URL;
