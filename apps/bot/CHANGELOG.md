@@ -1,5 +1,10 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.4 - 2026-12-09
+
+### UPDATED
+- Nova 0.61.2, which splits GitHub Pages artifact preparation and deployment into separate publish jobs and refreshes documentation conventions.
+
 ## 4.2.3 - 2026-12-09
 
 ### UPDATED
