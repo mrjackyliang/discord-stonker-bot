@@ -17,6 +17,7 @@ export type Lib_PanelSetup_SetupCodeAlphabet = string;
 export type Lib_PanelSetup_GenerateSetupCode_Returns = string;
 export type Lib_PanelSetup_GenerateSetupCode_Characters = string;
 
+export type Lib_PanelSetup_PreparePanelSetupClaim_Client = PoolClient;
 export type Lib_PanelSetup_PreparePanelSetupClaim_Pool = Pool;
 export type Lib_PanelSetup_PreparePanelSetupClaim_Returns = Promise<{
   code: string;

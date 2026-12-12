@@ -17,10 +17,18 @@ import type {
   Shared_RuntimeHeartbeat_Status,
 } from '../shared.d.ts';
 
-export type Lib_Database_ClaimNextJob_Client = PoolClient;
-export type Lib_Database_ClaimNextJob_Payload = Shared_JsonObject;
-export type Lib_Database_ClaimNextJob_Pool = Pool;
 export type Lib_Database_ClaimNextJob_AttemptLimit = number;
+export type Lib_Database_ClaimNextJob_Client = PoolClient;
+export type Lib_Database_ClaimNextJob_HasClaimableJobs = boolean;
+export type Lib_Database_ClaimNextJob_HasExpiredJobs = boolean;
+export type Lib_Database_ClaimNextJob_Payload = Shared_JsonObject;
+export type Lib_Database_ClaimNextJob_PendingRow = {
+  has_claimable_jobs: Lib_Database_ClaimNextJob_HasClaimableJobs;
+  has_expired_jobs: Lib_Database_ClaimNextJob_HasExpiredJobs;
+};
+export type Lib_Database_ClaimNextJob_PendingResult = QueryResult<Lib_Database_ClaimNextJob_PendingRow>;
+export type Lib_Database_ClaimNextJob_PendingRowResult = Lib_Database_ClaimNextJob_PendingRow | undefined;
+export type Lib_Database_ClaimNextJob_Pool = Pool;
 export type Lib_Database_ClaimNextJob_Result = QueryResult<Lib_Database_ClaimNextJob_Row>;
 export type Lib_Database_ClaimNextJob_Returns = Promise<Shared_Job | undefined>;
 export type Lib_Database_ClaimNextJob_Row_Attempts = number;

@@ -28,7 +28,18 @@ import type {
   Lib_WorkerScheduler_ScheduleFeatureJobs_RuntimeControl,
   Lib_WorkerScheduler_ScheduleFeatureJobs_ScannedThrough,
   Lib_WorkerScheduler_ScheduleFeatureJobs_SettingsEntries,
+  Lib_WorkerScheduler_ScheduleFeatureJobs_ShouldPersistCursor,
 } from '../types/lib/worker-scheduler.d.ts';
+
+/**
+ * Worker Scheduler - Cursor Flush Interval Milliseconds.
+ *
+ * Limits idle scheduler cursor writes to once per minute when no jobs are due.
+ * Due jobs and first-run initialization still commit immediately.
+ *
+ * @since 4.2.6
+ */
+const CURSOR_FLUSH_INTERVAL_MILLISECONDS = 60_000;
 
 /**
  * Worker Scheduler - Maximum Replay Milliseconds.
@@ -145,12 +156,19 @@ export async function scheduleFeatureJobs(
     activeFeatureKeys = [...new Set(activeFeatureKeys)];
   }
 
-  const enqueuedCount: Lib_WorkerScheduler_ScheduleFeatureJobs_EnqueuedCount = await enqueueScheduledJobs(
-    pool,
-    SCHEDULER_KEY,
-    scannedThrough,
-    jobs,
-  );
+  const shouldPersistCursor: Lib_WorkerScheduler_ScheduleFeatureJobs_ShouldPersistCursor = jobs.length > 0
+    || previousInstant === undefined
+    || (scannedThrough.getTime() - previousInstant.getTime()) >= CURSOR_FLUSH_INTERVAL_MILLISECONDS;
+  let enqueuedCount: Lib_WorkerScheduler_ScheduleFeatureJobs_EnqueuedCount = 0;
+
+  if (shouldPersistCursor === true) {
+    enqueuedCount = await enqueueScheduledJobs(
+      pool,
+      SCHEDULER_KEY,
+      scannedThrough,
+      jobs,
+    );
+  }
 
   return {
     activeFeatureKeys,

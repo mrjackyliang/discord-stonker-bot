@@ -88,7 +88,7 @@ docker compose ps
 
 `npm run deploy:container` from the repository root runs the same `docker compose up --build --detach` command.
 
-Docker marks the container healthy only when the bot, PostgreSQL, control panel, and worker are all up and `GET /health` answers with HTTP 200. The image checks every 30 seconds after a 30-second start period.
+Docker marks the container healthy only when the bot, PostgreSQL, control panel, and worker are all up and `GET /health` answers with HTTP 200. The image checks every 30 seconds with a 10-second timeout, an 810-second start period, and 3 retries (15 minutes total startup allowance).
 
 ### Update the Appliance
 

@@ -35,6 +35,7 @@ import type {
   Lib_PanelSetup_NormalizePanelSetupCode_Characters,
   Lib_PanelSetup_NormalizePanelSetupCode_Returns,
   Lib_PanelSetup_NormalizePanelSetupCode_Value,
+  Lib_PanelSetup_PreparePanelSetupClaim_Client,
   Lib_PanelSetup_PreparePanelSetupClaim_Code,
   Lib_PanelSetup_PreparePanelSetupClaim_FirstRow,
   Lib_PanelSetup_PreparePanelSetupClaim_FirstUserCountRow,
@@ -223,31 +224,49 @@ export function normalizePanelSetupCode(value: Lib_PanelSetup_NormalizePanelSetu
  * @since 4.0.0
  */
 export async function preparePanelSetupClaim(pool: Lib_PanelSetup_PreparePanelSetupClaim_Pool): Lib_PanelSetup_PreparePanelSetupClaim_Returns {
-  const userCount: Lib_PanelSetup_PreparePanelSetupClaim_UserCount = await pool.query<Lib_PanelSetup_PreparePanelSetupClaim_UserCountRow>('SELECT COUNT(*)::text AS count FROM panel_users');
-  const userCountRow: Lib_PanelSetup_PreparePanelSetupClaim_FirstUserCountRow = userCount.rows[0];
+  const client: Lib_PanelSetup_PreparePanelSetupClaim_Client = await pool.connect();
 
-  if (userCountRow !== undefined && Number(userCountRow['count']) > 0) {
-    await pool.query('DELETE FROM panel_setup_claims');
+  try {
+    await client.query('BEGIN');
 
-    return undefined;
+    await client.query('LOCK TABLE panel_users IN EXCLUSIVE MODE');
+
+    const userCount: Lib_PanelSetup_PreparePanelSetupClaim_UserCount = await client.query<Lib_PanelSetup_PreparePanelSetupClaim_UserCountRow>('SELECT COUNT(*)::text AS count FROM panel_users');
+    const userCountRow: Lib_PanelSetup_PreparePanelSetupClaim_FirstUserCountRow = userCount.rows[0];
+
+    if (userCountRow !== undefined && Number(userCountRow['count']) > 0) {
+      await client.query('DELETE FROM panel_setup_claims');
+
+      await client.query('COMMIT');
+
+      return undefined;
+    }
+
+    const code: Lib_PanelSetup_PreparePanelSetupClaim_Code = generateSetupCode();
+    const result: Lib_PanelSetup_PreparePanelSetupClaim_Result = await client.query<Lib_PanelSetup_PreparePanelSetupClaim_Row>(
+      `INSERT INTO panel_setup_claims (singleton, code_hash, expires_at) VALUES (TRUE, $1, NOW() + INTERVAL '${SETUP_CLAIM_MINUTES} minutes') ON CONFLICT (singleton) DO UPDATE SET code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at RETURNING expires_at`,
+      [digestValue(code)],
+    );
+
+    const row: Lib_PanelSetup_PreparePanelSetupClaim_FirstRow = result.rows[0];
+
+    if (row === undefined) {
+      throw new Error('The setup code could not be stored.');
+    }
+
+    await client.query('COMMIT');
+
+    return {
+      code,
+      expiresAt: new Date(row['expires_at']).toISOString(),
+    };
+  } catch (error) {
+    await client.query('ROLLBACK');
+
+    throw error;
+  } finally {
+    client.release();
   }
-
-  const code: Lib_PanelSetup_PreparePanelSetupClaim_Code = generateSetupCode();
-  const result: Lib_PanelSetup_PreparePanelSetupClaim_Result = await pool.query<Lib_PanelSetup_PreparePanelSetupClaim_Row>(
-    `INSERT INTO panel_setup_claims (singleton, code_hash, expires_at) VALUES (TRUE, $1, NOW() + INTERVAL '${SETUP_CLAIM_MINUTES} minutes') ON CONFLICT (singleton) DO UPDATE SET code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at RETURNING expires_at`,
-    [digestValue(code)],
-  );
-
-  const row: Lib_PanelSetup_PreparePanelSetupClaim_FirstRow = result.rows[0];
-
-  if (row === undefined) {
-    throw new Error('The setup code could not be stored.');
-  }
-
-  return {
-    code,
-    expiresAt: new Date(row['expires_at']).toISOString(),
-  };
 }
 
 /**

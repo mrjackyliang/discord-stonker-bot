@@ -13,20 +13,26 @@ import {
   claimNextJob,
   saveLegacyImport,
 } from '../../lib/database.js';
+import { scheduleFeatureJobs } from '../../lib/worker-scheduler.js';
 import { createTestDatabase } from '../support/database.js';
 
 import type { PoolClient } from 'pg';
 import type { Mock } from 'vitest';
 
 import type {
+  Tests_Lib_Database_ClientQuery,
   Tests_Lib_Database_ConnectReturns,
   Tests_Lib_Database_Job,
+  Tests_Lib_Database_OriginalConnect,
+  Tests_Lib_Database_OriginalQuery,
   Tests_Lib_Database_Pool,
   Tests_Lib_Database_QueryReturns,
   Tests_Lib_Database_QueryRows,
   Tests_Lib_Database_QueryText,
   Tests_Lib_Database_QueryTexts,
+  Tests_Lib_Database_QueryValues,
   Tests_Lib_Database_TestDatabase,
+  Tests_Lib_Database_WriteQueries,
 } from '../../types/tests/lib/database.test.d.ts';
 
 /**
@@ -165,6 +171,117 @@ describe('job claiming', () => {
         locked_by: null,
         status: 'failed',
       });
+    } finally {
+      await pool.end();
+    }
+
+    return;
+  });
+
+  it('reclaims a stale running job below its attempt limit', async () => {
+    const database: Tests_Lib_Database_TestDatabase = await createTestDatabase();
+    const pool: Tests_Lib_Database_Pool = database['pool'];
+
+    try {
+      await pool.query('INSERT INTO jobs (type, payload, status, attempts, locked_at, locked_by) VALUES (\'rss.feed.fetch\', \'{}\'::jsonb, \'running\', 1, NOW() - INTERVAL \'10 minutes\', \'gone-worker\')');
+
+      expect(await claimNextJob(pool, 'worker-two', 3)).toEqual(expect.objectContaining({
+        attempts: 2,
+        type: 'rss.feed.fetch',
+      }));
+    } finally {
+      await pool.end();
+    }
+
+    return;
+  });
+
+  it('does not open a write transaction when polling an idle queue', async () => {
+    const database: Tests_Lib_Database_TestDatabase = await createTestDatabase();
+    const pool: Tests_Lib_Database_Pool = database['pool'];
+    const queryTexts: Tests_Lib_Database_QueryTexts = [];
+    const originalConnect: Tests_Lib_Database_OriginalConnect = pool.connect.bind(pool);
+    const originalQuery: Tests_Lib_Database_OriginalQuery = pool.query.bind(pool);
+    const connectSpy: Mock = vi.fn(async () => {
+      const client: PoolClient = await originalConnect();
+      const clientQuery: Tests_Lib_Database_ClientQuery = client.query.bind(client);
+
+      Object.assign(client, {
+        query: async (text: Tests_Lib_Database_QueryText, values?: Tests_Lib_Database_QueryValues) => {
+          queryTexts.push(text);
+
+          return clientQuery(text, values);
+        },
+      });
+
+      return client;
+    });
+
+    Object.assign(pool, {
+      connect: connectSpy,
+      query: async (text: Tests_Lib_Database_QueryText, values?: Tests_Lib_Database_QueryValues) => {
+        queryTexts.push(text);
+
+        return originalQuery(text, values);
+      },
+    });
+
+    try {
+      expect(await claimNextJob(pool, 'worker-idle', 3)).toBeUndefined();
+
+      const writeQueries: Tests_Lib_Database_WriteQueries = queryTexts.filter(
+        (queryText) => queryText === 'BEGIN'
+          || queryText === 'COMMIT'
+          || queryText.includes('UPDATE jobs') === true,
+      );
+
+      expect(connectSpy).not.toHaveBeenCalled();
+
+      expect(writeQueries).toEqual([]);
+    } finally {
+      await pool.end();
+    }
+
+    return;
+  });
+
+  it('skips scheduler cursor write transactions on idle ticks within the flush interval', async () => {
+    const database: Tests_Lib_Database_TestDatabase = await createTestDatabase();
+    const pool: Tests_Lib_Database_Pool = database['pool'];
+
+    try {
+      await scheduleFeatureJobs(pool, new Date('2026-10-23T13:30:00.000Z'));
+
+      const queryTexts: Tests_Lib_Database_QueryTexts = [];
+      const originalConnect: Tests_Lib_Database_OriginalConnect = pool.connect.bind(pool);
+      const connectSpy: Mock = vi.fn(async () => {
+        const client: PoolClient = await originalConnect();
+        const clientQuery: Tests_Lib_Database_ClientQuery = client.query.bind(client);
+
+        Object.assign(client, {
+          query: async (text: Tests_Lib_Database_QueryText, values?: Tests_Lib_Database_QueryValues) => {
+            queryTexts.push(text);
+
+            return clientQuery(text, values);
+          },
+        });
+
+        return client;
+      });
+
+      Object.assign(pool, {
+        connect: connectSpy,
+      });
+
+      await scheduleFeatureJobs(pool, new Date('2026-10-23T13:30:01.000Z'));
+
+      expect(connectSpy).not.toHaveBeenCalled();
+
+      expect(queryTexts).toEqual([]);
+
+      await scheduleFeatureJobs(pool, new Date('2026-10-23T13:31:00.000Z'));
+
+      expect(connectSpy).toHaveBeenCalledTimes(1);
     } finally {
       await pool.end();
     }

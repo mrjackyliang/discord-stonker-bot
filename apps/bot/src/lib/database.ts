@@ -10,7 +10,12 @@ import {
 import type {
   Lib_Database_ClaimNextJob_AttemptLimit,
   Lib_Database_ClaimNextJob_Client,
+  Lib_Database_ClaimNextJob_HasClaimableJobs,
+  Lib_Database_ClaimNextJob_HasExpiredJobs,
   Lib_Database_ClaimNextJob_Payload,
+  Lib_Database_ClaimNextJob_PendingResult,
+  Lib_Database_ClaimNextJob_PendingRow,
+  Lib_Database_ClaimNextJob_PendingRowResult,
   Lib_Database_ClaimNextJob_Pool,
   Lib_Database_ClaimNextJob_Result,
   Lib_Database_ClaimNextJob_Returns,
@@ -161,27 +166,46 @@ export async function claimNextJob(
   workerIdentifier: Lib_Database_ClaimNextJob_WorkerIdentifier,
   attemptLimit: Lib_Database_ClaimNextJob_AttemptLimit,
 ): Lib_Database_ClaimNextJob_Returns {
+  // Check with a read-only query before opening a write transaction so an idle queue does not churn WAL/fsync every second.
+  const pendingResult: Lib_Database_ClaimNextJob_PendingResult = await pool.query<Lib_Database_ClaimNextJob_PendingRow>(
+    'SELECT EXISTS (SELECT 1 FROM jobs WHERE status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\' AND attempts >= $1) AS has_expired_jobs, EXISTS (SELECT 1 FROM jobs WHERE ((status = \'pending\' AND available_at <= NOW()) OR (status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\')) AND attempts < $1 AND (type NOT IN (\'discord.message.send\', \'discord.permissions.apply\') OR EXISTS (SELECT 1 FROM bot_runtime_control WHERE singleton = TRUE AND desired_state = \'running\' AND discord_token_ciphertext IS NOT NULL))) AS has_claimable_jobs',
+    [attemptLimit],
+  );
+  const pendingRow: Lib_Database_ClaimNextJob_PendingRowResult = pendingResult.rows[0];
+  const hasExpiredJobs: Lib_Database_ClaimNextJob_HasExpiredJobs = pendingRow !== undefined && pendingRow['has_expired_jobs'] === true;
+  const hasClaimableJobs: Lib_Database_ClaimNextJob_HasClaimableJobs = pendingRow !== undefined && pendingRow['has_claimable_jobs'] === true;
+
+  if (hasExpiredJobs === false && hasClaimableJobs === false) {
+    return undefined;
+  }
+
   const client: Lib_Database_ClaimNextJob_Client = await pool.connect();
 
   try {
     await client.query('BEGIN');
 
-    await client.query(
-      'UPDATE jobs SET last_error = COALESCE(last_error, \'The worker stopped during the final attempt.\'), locked_at = NULL, locked_by = NULL, status = \'failed\', updated_at = NOW() WHERE status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\' AND attempts >= $1',
-      [attemptLimit],
-    );
+    if (hasExpiredJobs === true) {
+      await client.query(
+        'UPDATE jobs SET last_error = COALESCE(last_error, \'The worker stopped during the final attempt.\'), locked_at = NULL, locked_by = NULL, status = \'failed\', updated_at = NOW() WHERE status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\' AND attempts >= $1',
+        [attemptLimit],
+      );
+    }
 
-    const result: Lib_Database_ClaimNextJob_Result = await client.query(
-      'WITH candidate AS (SELECT id FROM jobs WHERE ((status = \'pending\' AND available_at <= NOW()) OR (status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\')) AND attempts < $2 AND (type NOT IN (\'discord.message.send\', \'discord.permissions.apply\') OR EXISTS (SELECT 1 FROM bot_runtime_control WHERE singleton = TRUE AND desired_state = \'running\' AND discord_token_ciphertext IS NOT NULL)) ORDER BY available_at, id FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE jobs SET attempts = attempts + 1, locked_at = NOW(), locked_by = $1, status = \'running\', updated_at = NOW() FROM candidate WHERE jobs.id = candidate.id RETURNING jobs.id::text, jobs.type, jobs.payload, jobs.attempts',
-      [
-        workerIdentifier,
-        attemptLimit,
-      ],
-    );
+    let row: Lib_Database_ClaimNextJob_RowResult = undefined;
+
+    if (hasClaimableJobs === true) {
+      const result: Lib_Database_ClaimNextJob_Result = await client.query(
+        'WITH candidate AS (SELECT id FROM jobs WHERE ((status = \'pending\' AND available_at <= NOW()) OR (status = \'running\' AND locked_at <= NOW() - INTERVAL \'5 minutes\')) AND attempts < $2 AND (type NOT IN (\'discord.message.send\', \'discord.permissions.apply\') OR EXISTS (SELECT 1 FROM bot_runtime_control WHERE singleton = TRUE AND desired_state = \'running\' AND discord_token_ciphertext IS NOT NULL)) ORDER BY available_at, id FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE jobs SET attempts = attempts + 1, locked_at = NOW(), locked_by = $1, status = \'running\', updated_at = NOW() FROM candidate WHERE jobs.id = candidate.id RETURNING jobs.id::text, jobs.type, jobs.payload, jobs.attempts',
+        [
+          workerIdentifier,
+          attemptLimit,
+        ],
+      );
+
+      row = result.rows[0];
+    }
 
     await client.query('COMMIT');
-
-    const row: Lib_Database_ClaimNextJob_RowResult = result.rows[0];
 
     if (row === undefined) {
       return undefined;

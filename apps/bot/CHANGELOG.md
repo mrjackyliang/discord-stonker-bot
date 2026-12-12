@@ -1,5 +1,16 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.6 - 2026-12-12
+
+### UPDATED
+- Nova and Docusaurus preset to 0.62.2, refreshing Docker conventions and healthcheck settings.
+- Docker startup healthcheck budget extended to 15 minutes (`--start-period=810s`, `--timeout=10s`, and curl `--max-time 9`) with matching installation and monitoring documentation.
+- PostgreSQL idle write churn reduced by throttling idle worker scheduler cursor flushes to once per minute and skipping unnecessary job-claim transactions when no jobs are ready.
+
+### FIXED
+- Web control panel now binds its HTTP server and serves `/health` immediately on startup before completing database migrations, log setup, and panel-setup preparation.
+- Panel setup claim preparation now runs inside a transaction with `LOCK TABLE panel_users IN EXCLUSIVE MODE`, preventing race conditions during first-user creation.
+
 ## 4.2.5 - 2026-12-12
 
 ### UPDATED

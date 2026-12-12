@@ -34,7 +34,7 @@ The <Terminology title="The /ready endpoint; it only asks if the database is up"
 
 ## Docker Health Check
 
-Docker runs the image's health check every 30 seconds, with a 5-second timeout, a 30-second start period, and 3 retries. It checks the s6-overlay status of the bot, PostgreSQL, the web service, and the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology>, then sends `GET /health` to port 22604 with a 4-second limit. Every check must pass.
+Docker runs the image's health check every 30 seconds, with a 10-second timeout (a 9-second timeout on the HTTP probe), an 810-second start period, and 3 retries (15 minutes total startup allowance). It checks the s6-overlay status of the bot, PostgreSQL, the web service, and the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology>, then sends `GET /health` to port 22604. Every check must pass.
 
 ```bash
 docker ps --filter name=discord-stonker-bot
