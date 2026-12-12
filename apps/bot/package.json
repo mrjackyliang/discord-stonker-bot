@@ -1,6 +1,6 @@
 {
   "name": "discord-stonker-bot-app-bot",
-  "version": "4.2.4",
+  "version": "4.2.5",
   "license": "MIT",
   "type": "module",
   "private": true,
@@ -38,7 +38,7 @@
     "discord.js": "14.27.0",
     "express": "4.22.3",
     "express-rate-limit": "7.5.0",
-    "fast-xml-parser": "5.11.2",
+    "fast-xml-parser": "5.12.1",
     "nodemailer": "10.2.1",
     "otpauth": "9.4.1",
     "pg": "8.23.1",
@@ -46,7 +46,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cbnventures/nova": "0.61.2",
+    "@cbnventures/nova": "0.62.1",
     "@electric-sql/pglite": "0.5.8",
     "@playwright/test": "1.64.1",
     "@simplewebauthn/browser": "13.2.2",

@@ -1,5 +1,11 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.5 - 2026-12-12
+
+### UPDATED
+- Dependency pins for fast-xml-parser (5.12.1) and glob (15.0.3) to address security advisories.
+- Nova 0.62.1 and Docusaurus Preset Nova 0.62.1 across the project and documentation workspace.
+
 ## 4.2.4 - 2026-12-09
 
 ### UPDATED
