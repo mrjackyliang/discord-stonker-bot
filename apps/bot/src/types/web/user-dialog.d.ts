@@ -2,6 +2,7 @@ import type {
   Dispatch,
   FormEvent,
   ReactElement,
+  RefObject,
   SetStateAction,
 } from 'react';
 
@@ -62,6 +63,7 @@ export type Web_UserDialog_UserDialog_BusyState = [boolean, Dispatch<SetStateAct
 export type Web_UserDialog_UserDialog_Busy = boolean;
 export type Web_UserDialog_UserDialog_SetBusy = Dispatch<SetStateAction<boolean>>;
 export type Web_UserDialog_UserDialog_ManagerAllServers = boolean;
+export type Web_UserDialog_UserDialog_DialogRef = RefObject<HTMLElement | null>;
 export type Web_UserDialog_UserDialog_Choices = Web_Components_ServerChoice[];
 export type Web_UserDialog_UserDialog_ToggleServer_ServerId = string;
 export type Web_UserDialog_UserDialog_ToggleServer_Returns = void;

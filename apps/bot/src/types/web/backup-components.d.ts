@@ -75,6 +75,7 @@ export type Web_BackupComponents_ImportWizardShell_Props = {
   children: ReactNode;
   currentStep: string;
   description: string;
+  focusKey?: string;
   hideNavigation?: boolean;
   nextDisabled?: boolean;
   nextIcon?: 'upload' | undefined;

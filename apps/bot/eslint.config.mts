@@ -28,6 +28,8 @@ export default [
   ...runtimeNode.map((config) => ({
     ...config,
     ignores: [
+      'src/tests/web/**',
+      'src/types/tests/web/**',
       'src/types/web/**',
       'src/web/**',
     ],
@@ -35,6 +37,7 @@ export default [
   ...fwReact.map((config) => ({
     ...config,
     files: [
+      'src/tests/web/**/*.ts',
       'src/web/**/*.ts',
       'src/web/**/*.tsx',
     ],
@@ -42,6 +45,7 @@ export default [
   ...runtimeBrowser.map((config) => ({
     ...config,
     files: [
+      'src/tests/web/**/*.ts',
       'src/web/**/*.ts',
       'src/web/**/*.tsx',
     ],
@@ -95,6 +99,7 @@ export default [
     name: 'control-panel-regex-file',
     files: [
       'mock-api.mts',
+      'src/tests/web/**/*.ts',
       'src/web/**/*.ts',
       'src/web/**/*.tsx',
     ],

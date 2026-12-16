@@ -894,6 +894,7 @@ export const BackupView = (props: Web_BackupView_BackupView_Props): Web_BackupVi
         busy={busy}
         currentStep={(step === 'confirm') ? 'review' : step}
         description={(step === 'importing') ? 'You can close this dialog without stopping the import.' : 'Bring settings into this Stonker Bot for Discord.'}
+        focusKey={step}
         hideNavigation={step === 'confirm' || step === 'importing'}
         nextDisabled={(
           (

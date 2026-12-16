@@ -27,26 +27,6 @@ export type Tests_Web_Toast_ErrorNotification = NotyfNotification;
  *
  * @since 4.0.0
  */
-export type Tests_Web_Toast_NotyfMocks_Dismiss = Mock<Notyf['dismiss']>;
-
-export type Tests_Web_Toast_NotyfMocks_DismissAll = Mock<Notyf['dismissAll']>;
-
-export type Tests_Web_Toast_NotyfMocks_Error = Mock<Notyf['error']>;
-
-export type Tests_Web_Toast_NotyfMocks_Success = Mock<Notyf['success']>;
-
-export type Tests_Web_Toast_NotyfMocks = {
-  dismiss: Tests_Web_Toast_NotyfMocks_Dismiss;
-  dismissAll: Tests_Web_Toast_NotyfMocks_DismissAll;
-  error: Tests_Web_Toast_NotyfMocks_Error;
-  success: Tests_Web_Toast_NotyfMocks_Success;
-};
-
-/**
- * Toast.
- *
- * @since 4.0.0
- */
 export type Tests_Web_Toast_Notification = NotyfNotification;
 
 /**
@@ -68,7 +48,43 @@ export type Tests_Web_Toast_NotificationOn = MockInstance<NotyfNotification['on'
  *
  * @since 4.0.0
  */
+export type Tests_Web_Toast_NotyfMocks_Dismiss = Mock<Notyf['dismiss']>;
+
+export type Tests_Web_Toast_NotyfMocks_DismissAll = Mock<Notyf['dismissAll']>;
+
+export type Tests_Web_Toast_NotyfMocks_Error = Mock<Notyf['error']>;
+
+export type Tests_Web_Toast_NotyfMocks_Success = Mock<Notyf['success']>;
+
+export type Tests_Web_Toast_NotyfMocks = {
+  dismiss: Tests_Web_Toast_NotyfMocks_Dismiss;
+  dismissAll: Tests_Web_Toast_NotyfMocks_DismissAll;
+  error: Tests_Web_Toast_NotyfMocks_Error;
+  success: Tests_Web_Toast_NotyfMocks_Success;
+};
+
+/**
+ * Toast.
+ *
+ * @since 4.2.7
+ */
+export type Tests_Web_Toast_QuerySelectorAll = (selector: string) => unknown[];
+
+/**
+ * Toast.
+ *
+ * @since 4.0.0
+ */
 export type Tests_Web_Toast_SuccessNotification = NotyfNotification;
+
+/**
+ * Toast - Toast - Names The Toast's Dismiss Button For Screen Readers.
+ *
+ * @since 4.2.7
+ */
+export type Tests_Web_Toast_Toast_NamesTheToastSDismissButtonForScreenReaders_DismissButton = {
+  setAttribute: Mock<(name: string, value: string) => void>;
+};
 
 /**
  * Toast.

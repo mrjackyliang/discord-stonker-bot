@@ -1,5 +1,13 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.7 - 2026-12-16
+
+### UPDATED
+- Nova and Docusaurus preset to 0.65.0. The Docker image no longer ships test tooling such as `vitest` and `happy-dom`, and the documentation site shows a CookieGate privacy banner and a Your Privacy Choices button, loading analytics only after visitors allow them.
+
+### FIXED
+- Keep keyboard focus inside open dialogs, including the phone's More sheet and the access token, notification, and user dialogs, so Tab and Shift+Tab no longer reach the page behind them, and fall back to the page heading when a dialog's opener button is disabled or gone on close. Creating an access token moves focus to the Copy token button, each backup import step opens on Next or Import instead of Back with a keyboard-scrollable step details region, the account menu and backup file inputs have screen-reader labels with a visible keyboard focus ring on the file chooser button, and each toast's close button now has a `Dismiss` label for screen readers.
+
 ## 4.2.6 - 2026-12-12
 
 ### UPDATED

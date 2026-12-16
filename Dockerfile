@@ -32,6 +32,124 @@ RUN --network=none npm run build --workspace='discord-stonker-bot-app-bot'
 
 RUN npm prune --omit=dev && npm cache clean --force
 
+# npm keeps test tooling that production packages list only as optional peers, so remove it.
+RUN node <<'EOF'
+const { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const { posix } = require('node:path');
+
+const isSafePackagePath = (packagePath) => {
+  if (posix.isAbsolute(packagePath) || posix.normalize(packagePath) !== packagePath) {
+    return false;
+  }
+
+  const segments = packagePath.split('/');
+
+  if (segments.includes('.') || segments.includes('..')) {
+    return false;
+  }
+
+  const lastNodeModules = segments.lastIndexOf('node_modules');
+
+  if (lastNodeModules === -1) {
+    return false;
+  }
+
+  const tail = segments.slice(lastNodeModules + 1);
+
+  if (tail.length === 1) {
+    return !tail[0].startsWith('@') && !tail[0].startsWith('.');
+  }
+
+  if (tail.length === 2) {
+    return tail[0].startsWith('@') && tail[0].length > 1 && !tail[1].startsWith('.');
+  }
+
+  return false;
+};
+
+const lockfilePath = 'node_modules/.package-lock.json';
+
+if (existsSync(lockfilePath)) {
+  const lockfile = JSON.parse(readFileSync(lockfilePath, 'utf-8'));
+  const entries = { ...lockfile.packages, '': JSON.parse(readFileSync('package.json', 'utf-8')) };
+  const entryKeys = Object.keys(entries);
+  const kept = new Set(entryKeys.filter((path) => !path.includes('node_modules/') || entries[path].link === true));
+  const queue = [...kept];
+
+  while (queue.length > 0) {
+    const path = queue.shift();
+    const entry = entries[path];
+    const names = [
+      ...Object.keys(entry.dependencies ?? {}),
+      ...Object.keys(entry.optionalDependencies ?? {}),
+      ...Object.keys(entry.peerDependencies ?? {}).filter((name) => entry.peerDependenciesMeta?.[name]?.optional !== true),
+    ];
+
+    for (const name of names) {
+      for (let directory = path; ; directory = posix.dirname(directory)) {
+        const candidate = posix.join((directory === '.') ? '' : directory, 'node_modules', name);
+
+        if (entries[candidate] !== undefined) {
+          if (!kept.has(candidate)) {
+            kept.add(candidate);
+            queue.push(candidate);
+          }
+
+          break;
+        }
+
+        if (directory === '' || directory === '.') {
+          break;
+        }
+      }
+    }
+
+    if (path !== '') {
+      const bundlePrefix = path + '/node_modules/';
+
+      for (const candidate of entryKeys) {
+        if (candidate.startsWith(bundlePrefix) && entries[candidate].inBundle === true && !kept.has(candidate)) {
+          kept.add(candidate);
+          queue.push(candidate);
+        }
+      }
+    }
+  }
+
+  for (const path of Object.keys(lockfile.packages).filter((packagePath) => !kept.has(packagePath))) {
+    if (!isSafePackagePath(path)) {
+      continue;
+    }
+
+    rmSync(path, { force: true, recursive: true });
+
+    const parent = posix.dirname(path);
+
+    if (posix.basename(parent).startsWith('@') && posix.basename(posix.dirname(parent)) === 'node_modules' && existsSync(parent) && readdirSync(parent).length === 0) {
+      rmSync(parent, { force: true, recursive: true });
+    }
+
+    delete lockfile.packages[path];
+  }
+
+  for (const workspacePath of [...kept].filter((entryPath) => !entryPath.includes('node_modules/'))) {
+    const binDirectory = (workspacePath === '') ? 'node_modules/.bin' : posix.join(workspacePath, 'node_modules/.bin');
+
+    if (posix.isAbsolute(binDirectory) || posix.normalize(binDirectory) !== binDirectory || binDirectory.split('/').includes('..')) {
+      continue;
+    }
+
+    if (existsSync(binDirectory)) {
+      for (const name of readdirSync(binDirectory).filter((binName) => !existsSync(posix.join(binDirectory, binName)))) {
+        rmSync(posix.join(binDirectory, name), { force: true });
+      }
+    }
+  }
+
+  writeFileSync(lockfilePath, JSON.stringify(lockfile, null, 2));
+}
+EOF
+
 ####################################
 #### Step 2: Install s6-overlay ####
 ####################################

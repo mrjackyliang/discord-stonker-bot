@@ -22,6 +22,7 @@ import {
   Icon,
   passwordManagerIgnore,
 } from '@/web/primitives.tsx';
+import { useDialogFocus } from '@/web/use-dialog-focus.ts';
 import { useEscapeKey } from '@/web/use-escape-key.ts';
 
 import type {
@@ -31,6 +32,7 @@ import type {
   Web_UserDialog_UserDialog_Busy,
   Web_UserDialog_UserDialog_BusyState,
   Web_UserDialog_UserDialog_Choices,
+  Web_UserDialog_UserDialog_DialogRef,
   Web_UserDialog_UserDialog_Error,
   Web_UserDialog_UserDialog_ErrorState,
   Web_UserDialog_UserDialog_ManagerAllServers,
@@ -144,6 +146,7 @@ export const UserDialog = (props: Web_UserDialog_UserDialog_Props): Web_UserDial
   const busy: Web_UserDialog_UserDialog_Busy = busyState[0];
   const setBusy: Web_UserDialog_UserDialog_SetBusy = busyState[1];
   const managerAllServers: Web_UserDialog_UserDialog_ManagerAllServers = principal['allServers'] === true;
+  const dialogRef: Web_UserDialog_UserDialog_DialogRef = useDialogFocus(open);
 
   useEscapeKey(onClose, open);
 
@@ -285,7 +288,7 @@ export const UserDialog = (props: Web_UserDialog_UserDialog_Props): Web_UserDial
 
   return (
     <div className="dialog-backdrop" role="presentation">
-      <section aria-labelledby="user-dialog-title" aria-modal="true" className="dialog" role="dialog">
+      <section aria-labelledby="user-dialog-title" aria-modal="true" className="dialog" ref={dialogRef} role="dialog" tabIndex={-1}>
         <div className="dialog-heading">
           <div>
             <h2 id="user-dialog-title">{(user === null) ? 'Add user' : `Edit ${user['username']}`}</h2>
