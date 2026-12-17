@@ -1,5 +1,11 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.8 - 2026-12-17
+
+### UPDATED
+- PayPal donation links in funding configuration and README files to use https://liang.casa/paypal.
+- Nova and Docusaurus preset to 0.66.0.
+
 ## 4.2.7 - 2026-12-16
 
 ### UPDATED
