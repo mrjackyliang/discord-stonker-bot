@@ -37,7 +37,7 @@
     "node": "^22 || ^24 || ^26"
   },
   "devDependencies": {
-    "@cbnventures/nova": "0.70.0",
+    "@cbnventures/nova": "0.70.1",
     "@types/node": "24.9.1",
     "@vitest/coverage-v8": "4.1.11",
     "eslint": "9.39.5",

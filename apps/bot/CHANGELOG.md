@@ -1,5 +1,11 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.10 - 2026-12-25
+
+### UPDATED
+- Nova and Docusaurus preset to 0.70.1, removing the hardcoded privacy policy date from the documentation site configuration.
+- Docker base images to Node.js 24.24.0 and Debian Trixie 2026-12-18.
+
 ## 4.2.9 - 2026-12-22
 
 ### UPDATED

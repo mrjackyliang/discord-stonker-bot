@@ -11,7 +11,7 @@
 ##################################
 #### Step 1: Build Workspaces ####
 ##################################
-FROM node:24.22.0-trixie-slim@sha256:a6155384446670e9719bdc4fd0ebe4d4b29fb32a8d6aa523da3547a6cfbcf22c AS build
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
 
 WORKDIR /workspace
 
@@ -153,7 +153,7 @@ EOF
 ####################################
 #### Step 2: Install s6-overlay ####
 ####################################
-FROM debian:trixie-20261005-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f AS s6-overlay
+FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS s6-overlay
 
 ARG DEBIAN_FRONTEND="noninteractive"
 ARG TARGETARCH
@@ -190,7 +190,7 @@ RUN set -eux; \
 ###############################
 #### Step 3: Runtime Image ####
 ###############################
-FROM node:24.22.0-trixie-slim@sha256:a6155384446670e9719bdc4fd0ebe4d4b29fb32a8d6aa523da3547a6cfbcf22c AS runtime
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS runtime
 
 ARG DEBIAN_FRONTEND="noninteractive"
 
