@@ -24,11 +24,9 @@ Reach the control panel from other devices while keeping it private, and serve t
 
 The control panel listens on every address inside the container, and the port mapping or a reverse proxy decides who can reach it.
 
-With `docker run --net=host`, the control panel listens on every address of the Docker host, so any device that can reach the host can open the panel. To limit it to programs on that host, replace `--net=host` with `-p 127.0.0.1:22604:22604`, or put the panel behind a reverse proxy.
+With `--net=host` in `docker run` or `network_mode: host` in `compose.yml`, the control panel listens on every IPv4 and IPv6 address of the Docker host on port 22604, so any device that can reach the host can open the panel. To limit it to programs on that host, switch to bridge networking and bind the port to loopback, using `-p 127.0.0.1:22604:22604` in place of `--net=host` or `ports: ["127.0.0.1:22604:22604"]` in place of `network_mode: host`, or put the panel behind a reverse proxy.
 
-Compose publishes the control panel's port on every IPv4 and IPv6 address of the Docker host, so any device that can reach the host can open the panel. To limit it to programs on that host, change the mapping in `compose.yml` to `"127.0.0.1:22604:22604"`, or put the panel behind a reverse proxy.
-
-The control panel always listens on port 22604 inside the container. To open it on another host port, change the host side of the mapping, such as `-p 8080:22604` with `docker run` in place of `--net=host`, or `"8080:22604"` in `compose.yml`. With `--net=host`, the port is always 22604.
+The control panel always listens on port 22604 inside the container. To open it on another host port, switch to bridge networking and change the host side of the mapping, such as `-p 8080:22604` with `docker run` or `"8080:22604"` under `ports` in `compose.yml`. With host networking, the port is always 22604.
 
 ## Why Keep the Panel Private
 

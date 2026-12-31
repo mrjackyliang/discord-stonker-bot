@@ -21,10 +21,9 @@ Check what you need before you install, from a Docker host and local storage to 
 
 ## Requirements
 
-- **Docker** — Run the published `mrjackyliang/discord-stonker-bot` image with `docker run`, or build it from the repository with Docker Compose.
-- **An amd64 or arm64 machine** — The image builds only for these two processor architectures.
+- **Docker** — Run the prebuilt `mrjackyliang/discord-stonker-bot:latest` image with Docker Compose or `docker run`.
+- **An amd64 or arm64 machine** — The published image supports these two processor architectures.
 - **Local storage for the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>** — PostgreSQL keeps its files in a Docker volume, and it is recommended to keep that volume on a local disk rather than NFS or SMB.
-- **The source code (Compose only)** — Building with Compose needs a copy of the repository.
 - **A <Terminology title="Your bot's entry in the Discord Developer Portal" to="/docs/reference/terminology#discord-basics">Discord application</Terminology>** — You create it in the Discord Developer Portal and copy its <Terminology title="The bot's password for Discord, from the Developer Portal" to="/docs/reference/terminology#discord-basics">Bot Token</Terminology>, as described in [Discord Application](/docs/getting-started/discord-application/).
 - **<Terminology title="An intent you must switch on in the Developer Portal first" to="/docs/reference/terminology#discord-basics">Privileged intents</Terminology> for your features** — Features that read message text or member events need intents you switch on in the Developer Portal.
 - **Optional reCAPTCHA keys** — The <Terminology title="A public page that hands out short-lived Discord invites" to="/docs/reference/terminology#invite-page-and-webhooks">invite page</Terminology> needs a <Terminology title="Google's checkbox that keeps bots off the invite page" to="/docs/reference/terminology#invite-page-and-webhooks">reCAPTCHA</Terminology> v2 site key and secret key.
@@ -45,6 +44,4 @@ Check what you need before you install, from a Docker host and local storage to 
 - **Identity** — The container starts as root so Nova can prepare ownership and the time zone. s6 then runs PostgreSQL, the bot, the control panel, and the worker as `PUID:PGID`, each from 1 through 60000.
 - **Writable state** — Persistent app state belongs under `/config/keys/` and `/config/database/`. `/data` is retained only for compatibility with an old state mount and is not new app storage.
 - **Shutdown time** — The image's s6 timing values keep the full shutdown inside Docker's default 10-second stop window.
-- **Restart policy** — Docker restarts the container after a stop or failure because the supplied run line and Compose file use `always`.
-
-The `docker run` command uses `--restart always`.
+- **Restart policy** — Docker restarts the container after a stop or failure because the supplied Compose file and `docker run` command use `always`.

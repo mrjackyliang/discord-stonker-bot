@@ -1,13 +1,13 @@
 ---
 id: installation
 title: Installation
-description: Start the Stonker Bot for Discord appliance with docker run from Docker Hub, or build it from source with Docker Compose, on your own host.
+description: Start the Stonker Bot for Discord appliance from the prebuilt Docker Hub image with Docker Compose or docker run on your own host.
 keywords:
   - stonker bot for discord
   - installation
-  - docker run
   - docker compose
-  - environment file
+  - docker run
+  - docker hub
   - self-hosting
 tags:
   - getting started
@@ -17,22 +17,80 @@ sidebar_position: 2
 ---
 
 import { Terminology } from '@cbnventures/docusaurus-preset-nova/blocks';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-Start the <Terminology title="One container that holds the bot, panel, worker, and database" to="/docs/reference/terminology#appliance-and-services">appliance</Terminology> from the published image with `docker run`, or build it from the source code with Docker Compose.
+Start the <Terminology title="One container that holds the bot, panel, worker, and database" to="/docs/reference/terminology#appliance-and-services">appliance</Terminology> from the prebuilt Docker Hub image (`mrjackyliang/discord-stonker-bot:latest`) with Docker Compose or `docker run`.
 
-## Run with Docker
+## Start the Appliance
 
-Pick a folder on the Docker host for the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>, such as `/path/to/discord-stonker-bot`, then start the container.
+Choose Docker Compose or `docker run` to start `mrjackyliang/discord-stonker-bot:latest`.
 
-```bash
-sudo docker run -d -v /path/to/discord-stonker-bot:/config -e "PGID=1000" -e "PUID=1000" -e "TZ=America/New_York" --restart always --user 0:0 --net=host --name discord-stonker-bot mrjackyliang/discord-stonker-bot:latest
-```
+<Tabs groupId="deployment-method">
+  <TabItem value="compose" label="Docker Compose" default>
 
-- **`-v …:/config`** — The host folder that keeps the database and the <Terminology title="The key that locks your secrets; back it up with the database" to="/docs/reference/terminology#appliance-and-services">installation key</Terminology>.
-- **`PUID` and `PGID`** — The user and group that own every file in that folder and run every service, including PostgreSQL. Use IDs from 1 through 60000.
+    Create a `compose.yml` file in a folder on your Docker host:
+
+    ```yaml title="compose.yml"
+    name: discord-stonker-bot
+
+    services:
+      app:
+        image: mrjackyliang/discord-stonker-bot:latest
+        container_name: discord-stonker-bot
+        environment:
+          PGID: "1000"
+          PUID: "1000"
+          TZ: "America/New_York"
+        network_mode: host
+        restart: always
+        user: "0:0"
+        volumes:
+          - stonker-data:/config
+
+    volumes:
+      stonker-data:
+    ```
+
+    Start the container in the background and check its status:
+
+    ```bash
+    docker compose up --detach
+    docker compose ps
+    ```
+
+    `PGID`, `PUID`, and `TZ` are the only settings most installs need. Set them under `environment` in `compose.yml`, or add `env_file: .env` to the `app` service to load variables from a `.env` file in the same folder.
+
+  </TabItem>
+  <TabItem value="docker-run" label="docker run">
+
+    Pick a folder on the Docker host for the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>, such as `/path/to/discord-stonker-bot`, then start the container:
+
+    ```bash
+    docker run \
+      -d \
+      -v /path/to/discord-stonker-bot:/config \
+      -e "PGID=1000" \
+      -e "PUID=1000" \
+      -e "TZ=America/New_York" \
+      --restart always \
+      --user 0:0 \
+      --net=host \
+      --name discord-stonker-bot \
+      mrjackyliang/discord-stonker-bot:latest
+    ```
+
+  </TabItem>
+</Tabs>
+
+- **`-v …:/config` / `stonker-data:/config`** — The host folder or named volume that keeps the database and the <Terminology title="The key that locks your secrets; back it up with the database" to="/docs/reference/terminology#appliance-and-services">installation key</Terminology>.
+- **`PUID` and `PGID`** — The user and group that own every file in `/config` and run every service, including PostgreSQL. Use IDs from 1 through 60000.
 - **`TZ`** — An IANA time zone, such as `America/New_York`.
-- **`--user 0:0`** — Starts the container's service manager as root, which then runs the bot, the control panel, and the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology> as `PUID`.
-- **`--net=host`** — Shares the host's network. The only port the container opens is the control panel's port, `22604`, because PostgreSQL listens only on a Unix socket inside the container.
+- **`--user 0:0` / `user: "0:0"`** — Starts the container's service manager as root, which then runs the bot, the control panel, and the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology> as `PUID`.
+- **`--net=host` / `network_mode: host`** — Shares the host's network. The only port the container opens is the control panel's port, `22604`, because PostgreSQL listens only on a Unix socket inside the container.
+- **`--restart always` / `restart: always`** — Restarts the container automatically after a stop or failure.
+
+See [Environment Variables](/docs/operations/environment-variables/) for every optional setting and its default.
 
 :::info
 Earlier versions mounted the state folder at `/data`. Change the mount to the same host folder at `/config`; the first start moves `postgres/` into `database/`, moves the old key into `keys/installation.key`, and converts its representation without changing its key bytes. An unchanged old run line still starts from `/data` and performs the same internal migration, while logging that the mount is deprecated.
@@ -40,75 +98,59 @@ Earlier versions mounted the state folder at `/data`. Change the mount to the sa
 
 There's no database password or admin account to set. You create the first account in the browser with a one-time <Terminology title="One-time code from the container log that creates the Owner" to="/docs/reference/terminology#accounts-and-access">setup code</Terminology>.
 
-To update, remove the container and the old image, then run the same `docker run` command again. The host folder keeps your data.
-
-```bash
-sudo docker rm --force discord-stonker-bot && sudo docker rmi mrjackyliang/discord-stonker-bot:latest
-```
-
-## Build with Docker Compose
-
-Clone the repository and work from its root folder.
-
-```bash
-git clone https://github.com/mrjackyliang/discord-stonker-bot.git
-cd discord-stonker-bot
-```
-
-### Compose Environment File
-
-Copy the root sample to `.env` next to `compose.yml`, then add any settings you want to change, such as `TZ`.
-
-```bash
-cp .env.sample .env
-```
-
-```dotenv title=".env"
-PGID="1000"
-PUID="1000"
-TZ="UTC"
-```
-
-`PGID`, `PUID`, and `TZ` are the only settings most installs need. Compose also loads `apps/bot/.env` when it exists, but no setting is required there.
-
-:::warning
-Set `PUID`, `PGID`, `TZ`, and the other Compose settings in the root `.env`, not in `apps/bot/.env`. The `environment` block in `compose.yml` fills these keys from your shell or the root `.env`, and Docker Compose gives that block priority over `apps/bot/.env`.
-:::
-
-See [Environment Variables](/docs/operations/environment-variables/) for every setting and its default.
-
-### Start the Appliance
-
-Build the image and start the container in the background, then check its status.
-
-```bash
-docker compose up --build --detach
-docker compose ps
-```
-
-`npm run deploy:container` from the repository root runs the same `docker compose up --build --detach` command.
-
 Docker marks the container healthy only when the bot, PostgreSQL, control panel, and worker are all up and `GET /health` answers with HTTP 200. The image checks every 30 seconds with a 10-second timeout, an 810-second start period, and 3 retries (15 minutes total startup allowance).
 
-### Update the Appliance
+## Update the Appliance
 
-Get the newer source code, then run the same command to rebuild the image and replace the container.
+<Tabs groupId="deployment-method">
+  <TabItem value="compose" label="Docker Compose" default>
 
-```bash
-docker compose up --build --detach
-```
+    Pull the latest image and recreate the container. The <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology> keeps your data.
 
-### Stop or Remove the Appliance
+    ```bash
+    docker compose pull
+    docker compose up --detach
+    ```
 
-`docker compose down` stops and removes the container but keeps the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>.
+  </TabItem>
+  <TabItem value="docker-run" label="docker run">
 
-```bash
-docker compose down
-```
+    Pull the latest image, remove the existing container, and run the same `docker run` command again. The host folder keeps your data.
 
-:::danger
-`docker compose down --volumes` also deletes the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>, which holds the database and the <Terminology title="The key that locks your secrets; back it up with the database" to="/docs/reference/terminology#appliance-and-services">installation key</Terminology>.
-:::
+    ```bash
+    docker pull mrjackyliang/discord-stonker-bot:latest
+    docker rm --force discord-stonker-bot
+    ```
+
+  </TabItem>
+</Tabs>
+
+## Stop or Remove the Appliance
+
+<Tabs groupId="deployment-method">
+  <TabItem value="compose" label="Docker Compose" default>
+
+    `docker compose down` stops and removes the container but keeps the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>.
+
+    ```bash
+    docker compose down
+    ```
+
+    :::danger
+    `docker compose down --volumes` also deletes the <Terminology title="The Docker volume where all your data lives" to="/docs/reference/terminology#appliance-and-services">data volume</Terminology>, which holds the database and the <Terminology title="The key that locks your secrets; back it up with the database" to="/docs/reference/terminology#appliance-and-services">installation key</Terminology>.
+    :::
+
+  </TabItem>
+  <TabItem value="docker-run" label="docker run">
+
+    `docker rm --force discord-stonker-bot` stops and removes the container while keeping your host folder intact.
+
+    ```bash
+    docker rm --force discord-stonker-bot
+    ```
+
+  </TabItem>
+</Tabs>
 
 ## First Start
 

@@ -21,10 +21,7 @@ Set the <Terminology title="One container that holds the bot, panel, worker, and
 
 ## Where Variables Are Read
 
-With `docker run`, pass each variable as an `-e` option. Docker Compose passes variables to the container from two places, and each variable works from only one of them.
-
-- **The root `.env` or your shell** — The `environment` block in `compose.yml` fills every setting below from here.
-- **`apps/bot/.env`** — Compose loads this file into the container when it exists, but the `environment` block has priority over it, and no setting needs it.
+Pass each variable as an `-e` option with `docker run`, or under `environment` in `compose.yml` (or add `env_file: .env` to the `app` service to load them from a `.env` file).
 
 The startup scripts and the database migration check every setting before the bot, the web service, and the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology> start. An invalid value stops the container, and `docker logs discord-stonker-bot` or `docker compose logs app` names the rejected value in a plain log line.
 
@@ -43,7 +40,7 @@ No variable is required. Most installs set only these three.
 
 ## Optional
 
-With Compose, set these in the root `.env`, next to `compose.yml`.
+With Docker Compose, add these under `environment` in `compose.yml` (or in a `.env` file loaded via `env_file`).
 
 | Variable                       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -52,7 +49,6 @@ With Compose, set these in the root `.env`, next to `compose.yml`.
 | `WORKER_POLL_INTERVAL_MS`      | How long the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology> waits when no job is queued, from 100 to 60000 milliseconds, and 1000 by default. Scheduled posts, permission toggles, and RSS checks can start up to this long late.                                                                                                                                                                    |
 | `JOB_ATTEMPT_LIMIT`            | How many times the <Terminology title="Background service that runs schedules and deliveries" to="/docs/reference/terminology#appliance-and-services">worker</Terminology> runs a <Terminology title="Queued task kept in the database until it's done" to="/docs/reference/terminology#schedules-and-jobs">durable job</Terminology> before marking it failed, 30 seconds apart, from 1 to 20, and 5 by default. The last failure can send a [Job gave up](/docs/control-panel/notifications/#events) alert. |
 | `DATABASE_MAX_CONNECTIONS`     | The database connections each service may open, from 1 to 30, and 10 by default. The bot, web, and worker each own a pool, so the maximum leaves room under PostgreSQL's connection limit.                                                                                                                                                                                                                                                                                                                    |
-| `IMAGE_NAME`                   | The image name Compose builds and runs, `discord-stonker-bot:local` by default.                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 ## Set by the Appliance
 
