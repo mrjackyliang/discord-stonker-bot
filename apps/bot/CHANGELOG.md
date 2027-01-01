@@ -1,5 +1,11 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.12 - 2027-01-01
+
+### UPDATED
+- Documentation for Stonker Bot container image installs, updates, and networking.
+- Nova and Docusaurus preset to 0.71.1, regenerating the publish workflow and syncing Docker workspace manifests.
+
 ## 4.2.11 - 2026-12-26
 
 ### UPDATED
