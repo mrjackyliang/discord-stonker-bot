@@ -293,6 +293,60 @@ describe('navigation', () => {
     return;
   });
 
+  it('hides all-server settings pages when the signed-in administrator is server-scoped', () => {
+    const canOpen: Tests_Web_Navigation_CanOpen = () => true;
+    const scopedItems: Tests_Web_Navigation_Items = visibleNavigationItems(
+      appNavigationItems,
+      canOpen,
+      false,
+    );
+    const scopedSettings: Tests_Web_Navigation_OptionalItem = scopedItems.find((item) => item['id'] === 'settings');
+
+    if (scopedSettings === undefined) {
+      throw new Error('The scoped Settings tab needs to be present.');
+    }
+
+    const scopedGroup: Tests_Web_Navigation_OptionalGroup = scopedSettings['groups'].at(0);
+
+    if (scopedGroup === undefined) {
+      throw new Error('The scoped Settings tab needs a page group.');
+    }
+
+    expect(scopedGroup['pages'].map((page) => page['id'])).toEqual([
+      'connection',
+      'users',
+      'access',
+      'notifications',
+    ]);
+
+    const globalItems: Tests_Web_Navigation_Items = visibleNavigationItems(
+      appNavigationItems,
+      canOpen,
+      true,
+    );
+    const globalSettings: Tests_Web_Navigation_OptionalItem = globalItems.find((item) => item['id'] === 'settings');
+
+    if (globalSettings === undefined) {
+      throw new Error('The global Settings tab needs to be present.');
+    }
+
+    const globalGroup: Tests_Web_Navigation_OptionalGroup = globalSettings['groups'].at(0);
+
+    if (globalGroup === undefined) {
+      throw new Error('The global Settings tab needs a page group.');
+    }
+
+    expect(globalGroup['pages'].map((page) => page['id'])).toEqual([
+      'connection',
+      'backup',
+      'users',
+      'access',
+      'notifications',
+    ]);
+
+    return;
+  });
+
   it('opens a group at the first page the current role can use', () => {
     const canOpen: Tests_Web_Navigation_CanOpen = (permission) => permission === 'notifications:write';
     const visibleItems: Tests_Web_Navigation_Items = visibleNavigationItems(

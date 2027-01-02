@@ -883,7 +883,7 @@ export const App = (): Web_App_App_Returns => {
       }
 
       case 'backup': {
-        if (can('users:manage') === true) {
+        if (can('users:manage') === true && principal['allServers'] === true) {
           return (
             <BackupView
               onImported={async () => {
@@ -1063,6 +1063,7 @@ export const App = (): Web_App_App_Returns => {
     <AppShell
       accountDetail={(principal['role'] === undefined) ? undefined : roleLabels[principal['role']]}
       activeView={activeView}
+      allServers={principal['allServers'] === true}
       canOpen={(permission) => can(permission as Web_Api_Permission)}
       notice={notice}
       onLogout={() => {

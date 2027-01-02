@@ -98,6 +98,7 @@ export const appNavigationItems: Web_AppNavigation_Items = [
           label: 'Connection',
         },
         {
+          allServers: true,
           description: 'Export or import this setup',
           icon: 'archive',
           id: 'backup',

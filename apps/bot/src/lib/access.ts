@@ -63,6 +63,12 @@ import type {
   Lib_Access_Runner_RequireAccess_Request,
   Lib_Access_Runner_RequireAccess_Response,
   Lib_Access_Runner_RequireAccess_Returns,
+  Lib_Access_Runner_RequireAllServers_CallbackReturns,
+  Lib_Access_Runner_RequireAllServers_Next,
+  Lib_Access_Runner_RequireAllServers_Principal,
+  Lib_Access_Runner_RequireAllServers_Request,
+  Lib_Access_Runner_RequireAllServers_Response,
+  Lib_Access_Runner_RequireAllServers_Returns,
   Lib_Access_Runner_RequireAuthentication_CallbackReturns,
   Lib_Access_Runner_RequireAuthentication_Mutation,
   Lib_Access_Runner_RequireAuthentication_Next,
@@ -425,6 +431,32 @@ export class Runner {
 
       return;
     });
+  }
+
+  /**
+   * Access - Require All Servers.
+   *
+   * Refuses callers whose account is restricted to a subset of Discord servers.
+   * Runs after requireSession or requireAccess for global operations like backups.
+   *
+   * @returns {Lib_Access_Runner_RequireAllServers_Returns}
+   *
+   * @since 4.2.13
+   */
+  public requireAllServers(): Lib_Access_Runner_RequireAllServers_Returns {
+    return (_request: Lib_Access_Runner_RequireAllServers_Request, response: Lib_Access_Runner_RequireAllServers_Response, next: Lib_Access_Runner_RequireAllServers_Next): Lib_Access_Runner_RequireAllServers_CallbackReturns => {
+      const principal: Lib_Access_Runner_RequireAllServers_Principal = getPrincipal(response);
+
+      if (principal['user']['allServers'] !== true) {
+        sendError(response, 403, 'all_servers_required', 'Backup requires access to all Discord servers.');
+
+        return;
+      }
+
+      next();
+
+      return;
+    };
   }
 
   /**

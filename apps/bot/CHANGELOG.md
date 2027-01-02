@@ -1,5 +1,14 @@
 # discord-stonker-bot-app-bot
 
+## 4.2.13 - 2027-01-02
+
+### UPDATED
+- Vite to 8.4.6 to address security advisories.
+- Nova and Docusaurus preset to 0.71.2, syncing Docker workspace manifests.
+
+### FIXED
+- Backup export, import, and confirmation endpoints now require access to all Discord servers, and the web control panel hides Backup settings from server-scoped administrators.
+
 ## 4.2.12 - 2027-01-01
 
 ### UPDATED

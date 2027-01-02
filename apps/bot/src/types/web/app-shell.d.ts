@@ -52,6 +52,7 @@ export type Web_AppShell_AppShell_Props = Web_Components_AppShell_Props;
 export type Web_AppShell_AppShell_Returns = ReactElement;
 export type Web_AppShell_AppShell_AccountDetail = ReactNode;
 export type Web_AppShell_AppShell_ActiveView = Web_Components_View;
+export type Web_AppShell_AppShell_AllServers = boolean;
 export type Web_AppShell_AppShell_CanOpen = (permission: string) => boolean;
 export type Web_AppShell_AppShell_Children = ReactNode;
 export type Web_AppShell_AppShell_Notice = ReactNode;

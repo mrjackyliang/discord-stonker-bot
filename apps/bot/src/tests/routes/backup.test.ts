@@ -339,6 +339,112 @@ describe('backup routes', () => {
     return;
   });
 
+  it('restricts global backup endpoints to administrators with access to all servers', async () => {
+    const currentHarness: Tests_Routes_Backup_GetHarness_Returns = getHarness();
+    const baseUrl: Tests_Routes_Backup_BaseUrl = currentHarness['baseUrl'];
+    const scopedAdmin: Tests_Routes_Backup_Client = createClient(baseUrl);
+    const globalAdmin: Tests_Routes_Backup_Client = createClient(baseUrl);
+
+    await seedServer(currentHarness['pool'], SERVER_ID, 'Northwind Outfitters');
+    await claimOwner(currentHarness['pool'], createClient(baseUrl));
+
+    const scopedAdminId: Tests_Routes_Backup_UserId = await signInTestUser(currentHarness['pool'], scopedAdmin, {
+      allServers: false,
+      role: 'administrator',
+      serverIds: [SERVER_ID],
+      username: 'northwind-scoped-admin',
+    });
+
+    await currentHarness['pool'].query('UPDATE panel_users SET password_hash = $2 WHERE id = $1', [
+      scopedAdminId,
+      await hashPanelPassword(ADMIN_PASSWORD),
+    ]);
+
+    const globalAdminId: Tests_Routes_Backup_UserId = await signInTestUser(currentHarness['pool'], globalAdmin, {
+      allServers: true,
+      role: 'administrator',
+      serverIds: [],
+      username: 'northwind-global-admin',
+    });
+
+    await currentHarness['pool'].query('UPDATE panel_users SET password_hash = $2 WHERE id = $1', [
+      globalAdminId,
+      await hashPanelPassword(ADMIN_PASSWORD),
+    ]);
+
+    expect(await confirm(scopedAdmin, 'export', ADMIN_PASSWORD)).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect(await scopedAdmin.request('POST', '/api/v1/backup/confirmation/passkey/options', {
+      purpose: 'export',
+    })).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect(await scopedAdmin.request('POST', '/api/v1/backup/confirmation/passkey/verify', {
+      ceremonyId: '00000000-0000-0000-0000-000000000000',
+      response: {},
+    })).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect(await scopedAdmin.request('POST', '/api/v1/backup/export', {
+      grant: 'a'.repeat(43),
+      sections: {
+        accessTokens: false,
+        connection: true,
+        features: false,
+        notifications: false,
+      },
+    })).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect(await scopedAdmin.request('POST', '/api/v1/backup/imports/preview', {
+      source: {
+        configuration: JSON.stringify(legacyConfiguration),
+        enableFeatures: true,
+        type: 'legacy',
+      },
+    })).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect(await scopedAdmin.request('POST', '/api/v1/backup/imports', {
+      grant: 'a'.repeat(43),
+      source: {
+        configuration: JSON.stringify(legacyConfiguration),
+        enableFeatures: true,
+        type: 'legacy',
+      },
+    })).toEqual(expect.objectContaining({
+      body: expect.objectContaining({
+        error: expect.objectContaining({ code: 'all_servers_required' }),
+      }),
+      status: 403,
+    }));
+
+    expect((await confirm(globalAdmin, 'export', ADMIN_PASSWORD))['status']).toBe(200);
+
+    return;
+  });
+
   it('requires the authenticator code when TOTP is enabled', async () => {
     const currentHarness: Tests_Routes_Backup_GetHarness_Returns = getHarness();
     const owner: Tests_Routes_Backup_Client = createClient(currentHarness['baseUrl']);

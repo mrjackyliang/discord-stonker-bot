@@ -77,6 +77,13 @@ export type Lib_Access_Runner_RequireAccess_Response = express.Response;
 export type Lib_Access_Runner_RequireAccess_Next = express.NextFunction;
 export type Lib_Access_Runner_RequireAccess_CallbackReturns = Promise<void>;
 
+export type Lib_Access_Runner_RequireAllServers_Returns = express.RequestHandler;
+export type Lib_Access_Runner_RequireAllServers_Request = express.Request;
+export type Lib_Access_Runner_RequireAllServers_Response = express.Response;
+export type Lib_Access_Runner_RequireAllServers_Next = express.NextFunction;
+export type Lib_Access_Runner_RequireAllServers_CallbackReturns = void;
+export type Lib_Access_Runner_RequireAllServers_Principal = Shared_Principal;
+
 export type Lib_Access_Runner_RequireAuthentication_Mutation = boolean;
 export type Lib_Access_Runner_RequireAuthentication_Returns = express.RequestHandler;
 export type Lib_Access_Runner_RequireAuthentication_Request = express.Request;

@@ -87,6 +87,7 @@ export type Web_Navigation_CanOpen = (permission: string) => boolean;
  */
 export type Web_Navigation_Page = {
   activeViews?: Web_Components_View[];
+  allServers?: boolean;
   count?: number;
   description?: string;
   icon?: Web_Components_Icon_Name;
@@ -112,6 +113,7 @@ export type Web_Navigation_Group = {
  * @since 4.0.0
  */
 export type Web_Navigation_Item = {
+  allServers?: boolean;
   description?: string;
   groups: Web_Navigation_Group[];
   icon: Web_Components_Icon_Name;
@@ -311,5 +313,6 @@ export type Web_Navigation_StartNavigationHistory_HandlePopState = () => Web_Nav
  *
  * @since 4.2.1
  */
+export type Web_Navigation_VisibleNavigationItems_AllServers = boolean;
 export type Web_Navigation_VisibleNavigationItems_Groups = Web_Navigation_Group[];
 export type Web_Navigation_VisibleNavigationItems_Pages = Web_Navigation_Page[];

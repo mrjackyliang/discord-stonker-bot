@@ -232,6 +232,7 @@ export type Web_Components_AppShell_PhoneSheet = {
 export type Web_Components_AppShell_Props = {
   accountDetail?: ReactNode;
   activeView: Web_Components_View;
+  allServers?: boolean;
   canOpen?: (permission: string) => boolean;
   children: ReactNode;
   notice: ReactNode;

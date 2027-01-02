@@ -53,6 +53,7 @@ import type {
   Web_AppShell_AccountMenu_Username,
   Web_AppShell_AppShell_AccountDetail,
   Web_AppShell_AppShell_ActiveView,
+  Web_AppShell_AppShell_AllServers,
   Web_AppShell_AppShell_CanOpen,
   Web_AppShell_AppShell_ChangeView,
   Web_AppShell_AppShell_ChangeView_Returns,
@@ -248,6 +249,7 @@ const AccountMenu = (props: Web_AppShell_AccountMenu_Props): Web_AppShell_Accoun
 export const AppShell = (props: Web_AppShell_AppShell_Props): Web_AppShell_AppShell_Returns => {
   const accountDetail: Web_AppShell_AppShell_AccountDetail = props['accountDetail'];
   const activeView: Web_AppShell_AppShell_ActiveView = props['activeView'];
+  const allServers: Web_AppShell_AppShell_AllServers = props['allServers'] ?? true;
   const canOpen: Web_AppShell_AppShell_CanOpen = props['canOpen'] ?? (() => true);
   const children: Web_AppShell_AppShell_Children = props['children'];
   const notice: Web_AppShell_AppShell_Notice = props['notice'];
@@ -269,7 +271,7 @@ export const AppShell = (props: Web_AppShell_AppShell_Props): Web_AppShell_AppSh
   const sidebarNavigationAtEnd: Web_AppShell_AppShell_SidebarNavigationAtEnd = sidebarNavigationAtEndState[0];
   const setSidebarNavigationAtEnd: Web_AppShell_AppShell_SetSidebarNavigationAtEnd = sidebarNavigationAtEndState[1];
   const sidebarNavigationRef: Web_AppShell_AppShell_SidebarNavigationRef = useRef<Web_AppShell_AppShell_SidebarNavigationRefValue>(null);
-  const navigationItems: Web_AppShell_AppShell_NavigationItems = visibleNavigationItems(appNavigationItems, canOpen);
+  const navigationItems: Web_AppShell_AppShell_NavigationItems = visibleNavigationItems(appNavigationItems, canOpen, allServers);
   const phoneNavigation: Web_AppShell_AppShell_PhoneNavigation = phoneTabs(navigationItems);
   const navSheetRoot: Web_AppShell_AppShell_NavSheetRoot = navSheetStack.at(0);
   const stackedNavSheetLevel: Web_AppShell_AppShell_StackedNavSheetLevel = navSheetStack.at(-1);

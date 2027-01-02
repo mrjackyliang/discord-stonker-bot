@@ -38,6 +38,7 @@ import type {
   Web_Navigation_StartNavigationHistory_HandlePopState_Returns,
   Web_Navigation_StartNavigationHistory_Returns,
   Web_Navigation_Tabs,
+  Web_Navigation_VisibleNavigationItems_AllServers,
   Web_Navigation_VisibleNavigationItems_Groups,
   Web_Navigation_VisibleNavigationItems_Pages,
 } from '@/types/web/navigation.d.ts';
@@ -210,8 +211,9 @@ export const navigationPageViews = (page: Web_Navigation_Page): Web_Navigation_N
  * Applies item and page permissions once for every desktop and phone surface.
  * Empty groups and items are removed without mutating the configured data.
  *
- * @param {Web_Navigation_Items}   items   - Items.
- * @param {Web_Navigation_CanOpen} canOpen - Can open.
+ * @param {Web_Navigation_Items}                             items      - Items.
+ * @param {Web_Navigation_CanOpen}                           canOpen    - Can open.
+ * @param {Web_Navigation_VisibleNavigationItems_AllServers} allServers - All servers.
  *
  * @returns {Web_Navigation_Items}
  *
@@ -220,15 +222,28 @@ export const navigationPageViews = (page: Web_Navigation_Page): Web_Navigation_N
 export const visibleNavigationItems = (
   items: Web_Navigation_Items,
   canOpen: Web_Navigation_CanOpen,
+  allServers: Web_Navigation_VisibleNavigationItems_AllServers = true,
 ): Web_Navigation_Items => items.flatMap((item) => {
   if (item['permission'] !== undefined && canOpen(item['permission']) === false) {
     return [];
   }
 
+  if (item['allServers'] === true && allServers === false) {
+    return [];
+  }
+
   const groups: Web_Navigation_VisibleNavigationItems_Groups = item['groups'].flatMap((group) => {
-    const pages: Web_Navigation_VisibleNavigationItems_Pages = group['pages'].filter(
-      (page) => page['permission'] === undefined || canOpen(page['permission']) === true,
-    );
+    const pages: Web_Navigation_VisibleNavigationItems_Pages = group['pages'].filter((page) => {
+      if (page['permission'] !== undefined && canOpen(page['permission']) === false) {
+        return false;
+      }
+
+      if (page['allServers'] === true && allServers === false) {
+        return false;
+      }
+
+      return true;
+    });
 
     return (pages.length === 0) ? [] : [{
       ...group,

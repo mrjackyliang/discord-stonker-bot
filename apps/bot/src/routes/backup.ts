@@ -263,8 +263,8 @@ export class Runner {
   /**
    * Backup - Access.
    *
-   * Supplies the shared session and permission guards.
-   * Every registered route uses both checks.
+   * Supplies the shared session, permission, and all-server guards.
+   * Every registered route uses all three checks.
    *
    * @private
    *
@@ -357,7 +357,7 @@ export class Runner {
   /**
    * Backup - Register.
    *
-   * Installs session-only, users-manage-only backup endpoints.
+   * Installs session-only, all-server, users-manage backup endpoints.
    * All state-changing calls retain the normal CSRF protection.
    *
    * @param {Routes_Backup_Runner_Register_App} app - App.
@@ -370,6 +370,7 @@ export class Runner {
     const guards: Routes_Backup_Runner_Guards = [
       this.#access.requireSession(true),
       this.#access.requirePermission('users:manage'),
+      this.#access.requireAllServers(),
     ];
 
     app.post('/api/v1/backup/confirmation', ...guards, handleAsync(this['routeConfirmation'].bind(this)));
